@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="darkreader-lock">
 <title>Pinha — Plataforma privada de IA com fronteira determinística</title>
 <meta name="description" content="Plataforma privada de IA construída com fronteira determinística ao redor de modelos probabilísticos: autorização na recuperação (403), limpeza pré-vetor, falha fechada no portal (503) e auditoria por hash encadeado.">
@@ -316,6 +317,43 @@ footer a{color:var(--text2);text-decoration:none}
 footer a:hover{color:var(--text)}
 .foot-grid{display:flex;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;align-items:center}
 .foot-links{display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center}
+
+/* MODO APRESENTAÇÃO */
+.present-hud{display:none}
+body.present{overflow:hidden}
+body.present nav,body.present footer{display:none}
+body.present main>section{display:none;border-bottom:0}
+body.present main>section.current{
+  display:flex;flex-direction:column;justify-content:center;
+  position:fixed;inset:0;z-index:50;overflow-y:auto;
+  padding:3.5rem 0 5rem;background:var(--bg);
+}
+body.present main>section.full-bg.current{background:var(--surface)}
+body.present main>section.current>.wrap{max-width:1120px;width:100%}
+body.present h1{font-size:clamp(2.4rem,5.2vw,4rem)}
+body.present h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+body.present .lead{font-size:clamp(17px,1.6vw,21px);max-width:760px}
+body.present .card p,body.present .flow-detail-body{font-size:15px}
+body.present main>section.current .wrap{animation:slide-in .28s ease}
+@keyframes slide-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body.present main>section.current .wrap{animation:none}}
+body.present .present-hud{
+  display:flex;align-items:center;gap:.6rem;
+  position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:200;
+  background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:999px;padding:5px 8px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text2);
+  opacity:.35;transition:opacity .2s;
+}
+body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1}
+.present-hud button{
+  background:transparent;border:1px solid var(--border);color:var(--text2);
+  border-radius:999px;min-width:30px;height:28px;padding:0 10px;cursor:pointer;font-family:var(--mono);font-size:12px;
+}
+.present-hud button:hover{color:var(--text);border-color:var(--border-hi)}
+.present-hud .dots{display:flex;gap:5px;padding:0 4px}
+.present-hud .dots i{width:7px;height:7px;border-radius:50%;background:var(--border-hi)}
+.present-hud .dots i.on{background:var(--accent)}
 </style>
 </head>
 <body>
@@ -341,6 +379,9 @@ footer a:hover{color:var(--text)}
         <path d="M12 3v18"/>
         <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" opacity=".25"/>
       </svg>
+    </button>
+    <button class="icon-btn" id="present-btn" type="button" aria-label="Modo apresentação" title="Modo apresentação (tecla P)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
     </button>
     <a href="#contato" class="nav-cta">Contato</a>
   </div>
@@ -615,7 +656,13 @@ footer a:hover{color:var(--text)}
     </article>
   </div>
 
-  <div id="contato" style="margin-top:3.25rem;padding-top:2.25rem;border-top:1px solid var(--border)">
+</div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+<div class="wrap">
+  <div>
     <div class="section-label">Contato</div>
     <h2>Quer conversar sobre a arquitetura ou sobre um projeto?</h2>
     <p class="lead" style="margin-top:.65rem">
@@ -646,8 +693,102 @@ footer a:hover{color:var(--text)}
 </div>
 </footer>
 
+<div class="present-hud" id="present-hud" role="toolbar" aria-label="Controles da apresentação">
+  <button type="button" id="ph-prev" aria-label="Slide anterior">←</button>
+  <span class="dots" id="ph-dots" aria-hidden="true"></span>
+  <span id="ph-count" aria-live="polite">1 / 1</span>
+  <button type="button" id="ph-next" aria-label="Próximo slide">→</button>
+  <button type="button" id="ph-full" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button>
+  <button type="button" id="ph-exit" aria-label="Sair da apresentação" title="Sair (Esc)">Sair</button>
+</div>
+
 <script>
 (function(){
+  /* Modo apresentação: cada <main> > <section> é um slide */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('main > section'));
+  var presenting = false, cur = 0;
+  var hud = document.getElementById('present-hud');
+  var dots = document.getElementById('ph-dots');
+  var count = document.getElementById('ph-count');
+  slides.forEach(function(){ dots.appendChild(document.createElement('i')); });
+
+  function show(i){
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function(el, k){ el.classList.toggle('current', k === cur); });
+    Array.prototype.forEach.call(dots.children, function(d, k){ d.classList.toggle('on', k === cur); });
+    count.textContent = (cur + 1) + ' / ' + slides.length;
+    slides[cur].scrollTop = 0;
+    try { history.replaceState(null, '', '#' + slides[cur].id); } catch (e) {}
+  }
+  function currentFromViewport(){
+    var h = location.hash.slice(1), best = 0;
+    slides.forEach(function(el, k){
+      if (el.id === h) best = k;
+    });
+    if (!h) {
+      slides.forEach(function(el, k){ if (el.getBoundingClientRect().top <= window.innerHeight * .4) best = k; });
+    }
+    return best;
+  }
+  function start(){
+    if (presenting) return;
+    presenting = true;
+    var i = currentFromViewport();
+    document.body.classList.add('present');
+    show(i);
+  }
+  function stop(){
+    if (!presenting) return;
+    presenting = false;
+    document.body.classList.remove('present');
+    slides.forEach(function(el){ el.classList.remove('current'); });
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    var el = slides[cur];
+    if (el) el.scrollIntoView();
+  }
+  function toggleFull(){
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen().catch(function(){}); }
+  }
+  document.getElementById('present-btn').addEventListener('click', start);
+  document.getElementById('ph-prev').addEventListener('click', function(){ show(cur - 1); });
+  document.getElementById('ph-next').addEventListener('click', function(){ show(cur + 1); });
+  document.getElementById('ph-exit').addEventListener('click', stop);
+  document.getElementById('ph-full').addEventListener('click', toggleFull);
+
+  document.addEventListener('keydown', function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = e.target && e.target.tagName;
+    var onControl = tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA';
+    if (!presenting) {
+      if ((e.key === 'p' || e.key === 'P') && !onControl) { e.preventDefault(); start(); }
+      return;
+    }
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case 'ArrowDown':
+        if (e.key === 'ArrowDown' && slides[cur].scrollHeight > slides[cur].clientHeight + 4) return;
+        e.preventDefault(); show(cur + 1); break;
+      case ' ':
+        if (onControl) return;
+        e.preventDefault(); show(e.shiftKey ? cur - 1 : cur + 1); break;
+      case 'ArrowLeft': case 'PageUp': case 'ArrowUp':
+        if (e.key === 'ArrowUp' && slides[cur].scrollHeight > slides[cur].clientHeight + 4) return;
+        e.preventDefault(); show(cur - 1); break;
+      case 'Home': e.preventDefault(); show(0); break;
+      case 'End': e.preventDefault(); show(slides.length - 1); break;
+      case 'f': case 'F': if (!onControl) { e.preventDefault(); toggleFull(); } break;
+      case 'Escape': if (!document.fullscreenElement) stop(); break;
+    }
+  });
+
+  var tx = null;
+  document.addEventListener('touchstart', function(e){ if (presenting) tx = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (!presenting || tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 60) show(cur + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+
   /* Theme toggle */
   var themeBtn = document.getElementById('theme');
   try {
