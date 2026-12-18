@@ -3,16 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pinha — O conhecimento da sua empresa, guardado e no tempo certo</title>
-<meta name="description" content="Quando o filtro de saída falha, o portal devolve 503 em vez de entregar o texto. O dado sensível é removido antes de virar consulta. Plataforma privada de IA entregue e em produção, provada em 11 entregáveis (E1–E11).">
-<meta name="theme-color" content="#0E0B08">
-<meta property="og:title" content="Pinha — Quando o filtro falha, o portal trava fechado">
-<meta property="og:description" content="O dado é removido antes de virar consulta. Nem o administrador lê o chat. E quando o filtro falha, o portal devolve 503 em vez de entregar o texto.">
-<meta property="og:type" content="website">
+<meta name="darkreader-lock">
+<title>Pinha — Plataforma privada de IA com fronteira determinística</title>
+<meta name="description" content="Plataforma privada de IA construída com fronteira determinística ao redor de modelos probabilísticos: autorização na recuperação (403), limpeza pré-vetor, falha fechada no portal (503) e auditoria por hash encadeado.">
+<meta name="theme-color" content="#0C0907">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 ::selection{background:#B4763A;color:#100D0A}
@@ -20,12 +17,11 @@
   --bg:#0C0907;
   --surface:#15110D;
   --surface-2:#1C1611;
-  --surface-hover:#231C16;
   --border:#2C231C;
   --border-hi:#423429;
   --text:#F6F2EC;
   --text2:#A8998A;
-  --text3:#6E5F52;
+  --text3:#7A6A5C;
   --accent:#C88442;
   --accent-hi:#E2A668;
   --accent-bg:rgba(200,132,66,.11);
@@ -40,22 +36,20 @@
   --danger:#F87171;
   --danger-bg:rgba(248,113,113,.11);
   --danger-border:rgba(248,113,113,.38);
-  --muted:#18130F;
+  --nav-bg:rgba(12,9,7,.86);
+  --shadow:0 20px 50px rgba(0,0,0,.45);
   --font:'Geist',system-ui,-apple-system,sans-serif;
   --mono:'Geist Mono',ui-monospace,monospace;
-  --nav-bg:rgba(12,9,7,.86);
-  --shadow:0 20px 50px rgba(0,0,0,.45)
 }
 [data-theme="light"]{
   --bg:#F8F5F0;
   --surface:#FFFFFF;
   --surface-2:#F2ECE3;
-  --surface-hover:#EAE1D5;
   --border:#E2D9CC;
   --border-hi:#C9B9A6;
   --text:#17120E;
   --text2:#5C5044;
-  --text3:#8C7D6E;
+  --text3:#7E7062;
   --accent:#8F5A26;
   --accent-hi:#74461A;
   --accent-bg:rgba(143,90,38,.09);
@@ -70,20 +64,19 @@
   --danger:#DC2626;
   --danger-bg:rgba(220,38,38,.08);
   --danger-border:rgba(220,38,38,.3);
-  --muted:#EFEAE1;
   --nav-bg:rgba(248,245,240,.88);
-  --shadow:0 16px 40px rgba(23,18,14,.07)
+  --shadow:0 16px 40px rgba(23,18,14,.07);
 }
 @media(prefers-color-scheme:light){
   :root:not([data-theme="dark"]){
-    --bg:#F8F5F0;--surface:#FFFFFF;--surface-2:#F2ECE3;--surface-hover:#EAE1D5;
-    --border:#E2D9CC;--border-hi:#C9B9A6;--text:#17120E;--text2:#5C5044;--text3:#8C7D6E;
+    --bg:#F8F5F0;--surface:#FFFFFF;--surface-2:#F2ECE3;
+    --border:#E2D9CC;--border-hi:#C9B9A6;--text:#17120E;--text2:#5C5044;--text3:#7E7062;
     --accent:#8F5A26;--accent-hi:#74461A;--accent-bg:rgba(143,90,38,.09);
     --accent-border:rgba(143,90,38,.3);--accent-txt:#784819;
     --ok:#059669;--ok-bg:rgba(5,150,105,.09);--ok-border:rgba(5,150,105,.3);
     --warn:#D97706;--warn-bg:rgba(217,119,6,.09);--warn-border:rgba(217,119,6,.3);
     --danger:#DC2626;--danger-bg:rgba(220,38,38,.08);--danger-border:rgba(220,38,38,.3);
-    --muted:#EFEAE1;--nav-bg:rgba(248,245,240,.88);--shadow:0 16px 40px rgba(23,18,14,.07)
+    --nav-bg:rgba(248,245,240,.88);--shadow:0 16px 40px rgba(23,18,14,.07);
   }
 }
 html{scroll-behavior:smooth}
@@ -94,23 +87,15 @@ body{
   line-height:1.65;
   transition:background .25s,color .25s;
   overflow-x:hidden;
-  position:relative
+  position:relative;
 }
 body::before{
   content:"";
   position:fixed;
   inset:-20% 25% 50% -15%;
-  background:radial-gradient(closest-side,rgba(200,132,66,.11),transparent 75%);
+  background:radial-gradient(closest-side,rgba(200,132,66,.10),transparent 75%);
   pointer-events:none;
-  z-index:0
-}
-body::after{
-  content:"";
-  position:fixed;
-  inset:45% -15% -25% 45%;
-  background:radial-gradient(closest-side,rgba(52,211,153,.05),transparent 75%);
-  pointer-events:none;
-  z-index:0
+  z-index:0;
 }
 
 /* NAVBAR */
@@ -121,390 +106,216 @@ nav{
   -webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--border);
   padding:0 1.5rem;height:58px;
-  display:flex;align-items:center;justify-content:space-between
+  display:flex;align-items:center;justify-content:space-between;
 }
 .nav-left{display:flex;align-items:center;gap:12px}
 .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text)}
-.nav-logo svg{color:var(--accent-txt);transition:transform .3s ease}
-.nav-logo:hover svg{transform:scale(1.08) rotate(-4deg)}
+.nav-logo svg{color:var(--accent-txt);transition:transform .25s ease}
+.nav-logo:hover svg{transform:scale(1.06)}
 .nav-wordmark{font-weight:650;font-size:16.5px;letter-spacing:-.04em}
 .nav-tag{
   font-family:var(--mono);font-size:10.5px;color:var(--text3);
   padding-left:10px;border-left:1px solid var(--border);
-  display:none
+  display:none;
 }
 @media(min-width:640px){.nav-tag{display:inline}}
-.nav-links{display:flex;gap:1.35rem;align-items:center}
+.nav-links{display:flex;gap:1.25rem;align-items:center}
 .nav-links a{font-size:13px;color:var(--text2);text-decoration:none;transition:color .15s}
 .nav-links a:hover{color:var(--text)}
 .nav-cta{
   background:var(--accent)!important;color:#fff!important;
   padding:7px 14px;border-radius:7px;font-weight:500;
-  box-shadow:0 2px 10px rgba(200,132,66,.25);
-  transition:transform .15s,background .15s!important
+  transition:transform .15s,background .15s!important;
 }
 .nav-cta:hover{background:var(--accent-hi)!important;transform:translateY(-1px)}
 .icon-btn{
   background:var(--surface);border:1px solid var(--border);
-  color:var(--text2);cursor:pointer;font-size:14px;
+  color:var(--text2);cursor:pointer;
   width:34px;height:34px;border-radius:8px;
   display:inline-flex;align-items:center;justify-content:center;
-  transition:border-color .15s,color .15s
+  transition:border-color .15s,color .15s;
 }
 .icon-btn:hover{color:var(--text);border-color:var(--border-hi)}
+@media(max-width:640px){.nav-links a:not(.nav-cta){display:none}}
 
 /* LAYOUT */
-.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 1.5rem}
-section{padding:5.25rem 0;border-bottom:1px solid var(--border)}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 1.5rem}
+section{padding:4.75rem 0;border-bottom:1px solid var(--border)}
 .full-bg{background:var(--surface)}
-.full-muted{background:var(--muted)}
 .section-label{
   font-family:var(--mono);font-size:11px;letter-spacing:.1em;
   text-transform:uppercase;color:var(--accent-txt);
-  margin-bottom:.75rem;display:inline-flex;align-items:center;gap:8px
+  margin-bottom:.75rem;display:inline-flex;align-items:center;gap:8px;
 }
-.section-label::before{
-  content:"";width:18px;height:1px;background:var(--accent)
-}
-h1{font-size:clamp(2.15rem,5vw,3.45rem);font-weight:650;letter-spacing:-.038em;line-height:1.08;text-wrap:balance}
+.section-label::before{content:"";width:18px;height:1px;background:var(--accent)}
+h1{font-size:clamp(2.05rem,4.6vw,3.25rem);font-weight:650;letter-spacing:-.038em;line-height:1.1;text-wrap:balance}
 h1 em{font-style:normal;color:var(--accent-txt)}
-h2{font-size:clamp(1.6rem,3.5vw,2.25rem);font-weight:650;letter-spacing:-.03em;line-height:1.18;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:650;letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
 h3{font-size:15.5px;font-weight:600;letter-spacing:-.015em;color:var(--text)}
 p{color:var(--text2);font-size:15px}
-.lead{font-size:17.5px;color:var(--text2);max-width:680px;line-height:1.65}
+.lead{font-size:17px;color:var(--text2);max-width:640px;line-height:1.65}
 .lead strong{color:var(--text);font-weight:500}
+code{
+  font-family:var(--mono);font-size:.88em;
+  background:var(--surface-2);border:1px solid var(--border);
+  padding:1px 6px;border-radius:5px;color:var(--text);
+}
 
 /* HERO */
-.hero-grid{
-  display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:center
-}
-@media(min-width:860px){
-  .hero-grid{grid-template-columns:1.25fr .75fr}
-}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:center}
+@media(min-width:840px){.hero-grid{grid-template-columns:1.22fr .78fr}}
 .hero-badge{
   display:inline-flex;align-items:center;gap:8px;
   font-family:var(--mono);font-size:11px;
   color:var(--accent-txt);background:var(--accent-bg);
   border:1px solid var(--accent-border);
-  padding:5px 12px;border-radius:999px;margin-bottom:1.4rem
+  padding:5px 12px;border-radius:999px;margin-bottom:1.35rem;
 }
-.hero-badge .dot{
-  width:6px;height:6px;border-radius:50%;
-  background:var(--ok);box-shadow:0 0 8px var(--ok);
-  animation:pulse 2.2s infinite
-}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
-
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .btn{
   display:inline-flex;align-items:center;gap:8px;
-  padding:11px 20px;border-radius:8px;font-size:14px;font-weight:500;
-  text-decoration:none;transition:all .18s ease;cursor:pointer
+  padding:10px 18px;border-radius:8px;font-size:14px;font-weight:500;
+  text-decoration:none;transition:all .18s ease;cursor:pointer;
+  font-family:var(--font);
 }
-.btn-primary{
-  background:var(--accent);color:#fff;border:1px solid transparent;
-  box-shadow:0 4px 18px rgba(200,132,66,.26)
-}
+.btn-primary{background:var(--accent);color:#fff;border:1px solid transparent}
 .btn-primary:hover{background:var(--accent-hi);transform:translateY(-1px)}
-.btn-ghost{
-  color:var(--text);background:var(--surface);
-  border:1px solid var(--border)
-}
+.btn-ghost{color:var(--text);background:var(--surface);border:1px solid var(--border)}
 .btn-ghost:hover{border-color:var(--border-hi);background:var(--surface-2)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.9rem}
 
-/* HERO PINECONE INTERACTIVE EMBLEM */
-.pine-emblem-card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:1.5rem;
-  box-shadow:var(--shadow);
-  position:relative;
-  overflow:hidden
+/* EMBLEM CARD */
+.pine-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:1.4rem;box-shadow:var(--shadow);
 }
-.pine-emblem-header{
+.pine-header{
   display:flex;justify-content:space-between;align-items:center;
   font-family:var(--mono);font-size:10.5px;color:var(--text3);
-  padding-bottom:.9rem;margin-bottom:1rem;border-bottom:1px solid var(--border)
+  padding-bottom:.85rem;margin-bottom:.9rem;border-bottom:1px solid var(--border);
 }
-.pine-emblem-status{color:var(--ok);display:inline-flex;align-items:center;gap:5px}
-.pine-svg-wrap{display:flex;justify-content:center;padding:.5rem 0}
-.pine-svg-wrap svg{max-width:210px;height:auto}
-.pine-scale{transition:all .35s ease;cursor:pointer}
-.pine-scale:hover{filter:brightness(1.25)}
+.pine-status{color:var(--accent-txt);display:inline-flex;align-items:center;gap:6px}
+.pine-svg-wrap{display:flex;justify-content:center;padding:.35rem 0}
+.pine-svg-wrap svg{max-width:190px;height:auto}
 .pine-metrics{
   display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;
-  margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)
+  margin-top:.95rem;padding-top:.95rem;border-top:1px solid var(--border);
 }
-.pine-metric{
-  background:var(--bg);border:1px solid var(--border);
-  border-radius:8px;padding:.55rem .75rem
-}
+.pine-metric{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.55rem .7rem}
 .pine-metric .k{font-family:var(--mono);font-size:9.5px;color:var(--text3);text-transform:uppercase}
 .pine-metric .v{font-family:var(--mono);font-size:12.5px;color:var(--text);font-weight:600;margin-top:2px}
 
-/* INTERACTIVE PERIMETER SIMULATOR */
-.sim-box{
-  margin-top:3rem;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:1.5rem;
-  box-shadow:var(--shadow)
+/* INTERACTIVE FLOW */
+.flow-box{
+  margin-top:2rem;background:var(--bg);
+  border:1px solid var(--border);border-radius:16px;padding:1.4rem;
 }
-.sim-header{
+.flow-top{
   display:flex;justify-content:space-between;align-items:flex-start;
-  flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem
+  flex-wrap:wrap;gap:1rem;margin-bottom:1.2rem;
 }
-.sim-title{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-txt)}
-.sim-subtitle{font-size:13.5px;color:var(--text2);margin-top:3px}
-.sim-tabs{display:flex;flex-wrap:wrap;gap:.5rem}
-.sim-tab{
+.flow-eyebrow{
+  font-family:var(--mono);font-size:11px;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--accent-txt);
+}
+.flow-note{font-size:13px;color:var(--text3);margin-top:3px}
+.flow-tabs{display:flex;flex-wrap:wrap;gap:.45rem}
+.flow-tab{
   font-family:var(--mono);font-size:11.5px;
-  padding:7px 12px;border-radius:8px;
-  background:var(--bg);color:var(--text2);
+  padding:6px 11px;border-radius:8px;
+  background:var(--surface);color:var(--text2);
   border:1px solid var(--border);cursor:pointer;
-  transition:all .15s ease;display:inline-flex;align-items:center;gap:6px
+  transition:all .15s ease;display:inline-flex;align-items:center;gap:6px;
 }
-.sim-tab:hover{border-color:var(--border-hi);color:var(--text)}
-.sim-tab.active{
-  background:var(--accent-bg);color:var(--accent-txt);
-  border-color:var(--accent)
-}
-.sim-tab .badge-code{
-  font-size:10px;padding:1px 5px;border-radius:4px;
-  background:var(--surface-2);color:var(--text)
-}
+.flow-tab:hover{border-color:var(--border-hi);color:var(--text)}
+.flow-tab.active{background:var(--accent-bg);color:var(--accent-txt);border-color:var(--accent)}
+.flow-code{font-size:10px;padding:1px 5px;border-radius:4px;background:var(--surface-2);color:var(--text)}
 
-/* PIPELINE NODES */
-.sim-pipeline{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:.65rem;
-  margin:1.35rem 0;
-  position:relative
-}
-@media(max-width:780px){
-  .sim-pipeline{grid-template-columns:1fr}
-}
-.sim-node{
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:.95rem .85rem;
-  position:relative;
-  transition:all .25s ease;
-  display:flex;flex-direction:column;gap:4px
-}
-.sim-node.state-pass{
-  border-color:var(--ok-border);
-  background:var(--ok-bg)
-}
-.sim-node.state-warn{
-  border-color:var(--warn-border);
-  background:var(--warn-bg)
-}
-.sim-node.state-block{
-  border-color:var(--danger-border);
-  background:var(--danger-bg)
-}
-.sim-node.state-idle{
-  opacity:.42
-}
-.sim-node-top{display:flex;justify-content:space-between;align-items:center}
-.sim-node-step{font-family:var(--mono);font-size:10px;color:var(--text3)}
-.sim-node-pill{
-  font-family:var(--mono);font-size:9.5px;font-weight:600;
-  padding:1.5px 6px;border-radius:4px;text-transform:uppercase
-}
-.state-pass .sim-node-pill{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-border)}
-.state-warn .sim-node-pill{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-border)}
-.state-block .sim-node-pill{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-border)}
-.state-idle .sim-node-pill{background:var(--surface-2);color:var(--text3)}
-.sim-node-name{font-size:13px;font-weight:600;color:var(--text);margin-top:4px}
-.sim-node-desc{font-family:var(--mono);font-size:10.5px;color:var(--text2);line-height:1.4}
-
-/* SIMULATOR OUTPUT TERMINAL */
-.sim-terminal{
-  display:grid;grid-template-columns:1fr;gap:1rem;
-  background:var(--bg);border:1px solid var(--border);
-  border-radius:11px;padding:1.1rem 1.25rem;
-  font-family:var(--mono);font-size:12px
-}
-@media(min-width:720px){
-  .sim-terminal{grid-template-columns:1.2fr .8fr}
-}
-.sim-verdict-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text3)}
-.sim-verdict-title{font-size:13.5px;font-weight:600;color:var(--text);margin-top:4px}
-.sim-verdict-body{font-family:var(--font);font-size:13.5px;color:var(--text2);margin-top:6px;line-height:1.55}
-.sim-audit-box{
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin:1.25rem 0}
+@media(max-width:780px){.pipeline{grid-template-columns:1fr}}
+.node{
   background:var(--surface);border:1px solid var(--border);
-  border-radius:8px;padding:.8rem .95rem;
-  display:flex;flex-direction:column;justify-content:center;gap:4px
+  border-radius:10px;padding:.9rem .8rem;
+  display:flex;flex-direction:column;gap:4px;transition:all .2s ease;
 }
-.sim-audit-line{font-size:11px;color:var(--text2);display:flex;justify-content:space-between;gap:8px}
-.sim-audit-line span:first-child{color:var(--text3)}
-.sim-audit-line .val-ok{color:var(--ok)}
-.sim-audit-line .val-warn{color:var(--warn)}
-.sim-audit-line .val-danger{color:var(--danger)}
+.node.pass{border-color:var(--ok-border);background:var(--ok-bg)}
+.node.warn{border-color:var(--warn-border);background:var(--warn-bg)}
+.node.block{border-color:var(--danger-border);background:var(--danger-bg)}
+.node.idle{opacity:.42}
+.node-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.node-step{font-family:var(--mono);font-size:10px;color:var(--text3)}
+.node-pill{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;
+  padding:1.5px 6px;border-radius:4px;text-transform:uppercase;
+}
+.pass .node-pill{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-border)}
+.warn .node-pill{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-border)}
+.block .node-pill{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-border)}
+.idle .node-pill{background:var(--surface-2);color:var(--text3)}
+.node-name{font-size:13px;font-weight:600;color:var(--text);margin-top:3px}
+.node-desc{font-family:var(--mono);font-size:10.5px;color:var(--text2);line-height:1.45}
 
-/* CARDS & GRIDS */
-.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1.1rem;margin-top:2.25rem}
+.flow-detail{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:1.05rem 1.2rem;
+  display:flex;flex-direction:column;gap:6px;
+}
+.flow-detail-label{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text3)}
+.flow-detail-title{font-size:14.5px;font-weight:600;color:var(--text)}
+.flow-detail-body{font-size:13.5px;color:var(--text2);line-height:1.58}
+
+/* DECISIONS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem;margin-top:2rem}
 .card{
   background:var(--surface);border:1px solid var(--border);
-  border-radius:12px;padding:1.4rem;
-  transition:border-color .2s,transform .2s;
-  display:flex;flex-direction:column
+  border-radius:12px;padding:1.35rem;
+  display:flex;flex-direction:column;gap:.55rem;
+  transition:border-color .18s ease;
 }
-.card:hover{border-color:var(--border-hi);transform:translateY(-2px)}
+.card:hover{border-color:var(--border-hi)}
 .full-bg .card{background:var(--bg)}
-.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem}
 .card-icon{
-  width:36px;height:36px;border-radius:9px;
+  width:34px;height:34px;border-radius:8px;
   background:var(--accent-bg);border:1px solid var(--accent-border);
-  display:flex;align-items:center;justify-content:center;font-size:16px
+  color:var(--accent-txt);
+  display:inline-flex;align-items:center;justify-content:center;
 }
 .card-tag{
   font-family:var(--mono);font-size:10px;color:var(--accent-txt);
-  background:var(--accent-bg);padding:2px 8px;border-radius:99px;
-  border:1px solid var(--accent-border)
-}
-.card p{font-size:13.5px;margin-top:6px;line-height:1.6}
-.card-foot{
-  margin-top:auto;padding-top:1rem;margin-top:1.1rem;
-  border-top:1px dashed var(--border);
-  font-family:var(--mono);font-size:11px;color:var(--text3)
-}
-.card-foot strong{color:var(--text2);font-weight:500}
-
-/* STATS GRID */
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1rem;margin-top:2rem}
-.stat-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:12px;padding:1.35rem
-}
-.stat-val{font-family:var(--mono);font-size:28px;font-weight:600;letter-spacing:-.03em;color:var(--accent-txt)}
-.stat-lbl{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.5}
-
-.hl{
-  background:var(--accent-bg);border:1px solid var(--accent-border);
-  border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
-  padding:1.15rem 1.35rem;margin-top:1.75rem
-}
-.hl p{color:var(--text);font-size:14px;line-height:1.6}
-.hl strong{color:var(--accent-txt)}
-
-/* E1-E11 DELIVERABLES MATRIX */
-.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.75rem}
-.filter-btn{
-  font-family:var(--mono);font-size:11.5px;
-  padding:6px 13px;border-radius:999px;
-  background:var(--surface);color:var(--text2);
-  border:1px solid var(--border);cursor:pointer;transition:all .15s
-}
-.filter-btn:hover{color:var(--text);border-color:var(--border-hi)}
-.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-
-.e-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:.95rem;margin-top:1.4rem}
-.e-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:11px;padding:1.2rem;
-  display:flex;flex-direction:column;gap:.55rem;
-  transition:border-color .18s
-}
-.e-card:hover{border-color:var(--border-hi)}
-.e-head{display:flex;justify-content:space-between;align-items:center}
-.e-id{
-  font-family:var(--mono);font-size:12px;font-weight:600;
-  color:var(--accent-txt);background:var(--accent-bg);
+  background:var(--accent-bg);padding:2px 8px;border-radius:999px;
   border:1px solid var(--accent-border);
-  padding:2px 8px;border-radius:6px
 }
-.e-status{
-  font-family:var(--mono);font-size:10px;color:var(--ok);
-  background:var(--ok-bg);border:1px solid var(--ok-border);
-  padding:2px 7px;border-radius:99px
+.card p{font-size:13.5px;line-height:1.6}
+.card-foot{
+  margin-top:auto;padding-top:.85rem;border-top:1px dashed var(--border);
+  font-family:var(--mono);font-size:11px;color:var(--text3);
 }
-.e-title{font-size:14.5px;font-weight:600;color:var(--text)}
-.e-risk{font-size:12.5px;color:var(--text2);line-height:1.5}
-.e-proof{
-  margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--border);
-  font-family:var(--mono);font-size:10.5px;color:var(--text3);line-height:1.45
-}
-.e-proof b{color:var(--text2);font-weight:500}
+.card-foot a{color:var(--accent-txt);text-decoration:none;font-weight:500}
+.card-foot a:hover{text-decoration:underline}
 
-/* STAKEHOLDER TABS (DECISORES) */
-.role-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;margin-top:2rem}
-.role-tab{
-  background:var(--bg);border:1px solid var(--border);
-  border-radius:10px;padding:.9rem 1rem;cursor:pointer;
-  text-align:left;transition:all .18s;color:var(--text2)
-}
-.role-tab:hover{border-color:var(--border-hi);color:var(--text)}
-.role-tab.active{
-  background:var(--accent-bg);border-color:var(--accent);color:var(--text)
-}
-.role-tab .r-kicker{font-family:var(--mono);font-size:10px;color:var(--accent-txt);text-transform:uppercase}
-.role-tab .r-name{font-size:14px;font-weight:600;margin-top:2px;color:var(--text)}
-
-.role-panel{
-  margin-top:1rem;background:var(--bg);border:1px solid var(--border);
-  border-radius:12px;padding:1.6rem;
-  display:grid;grid-template-columns:1fr;gap:1.25rem
-}
-@media(min-width:720px){
-  .role-panel{grid-template-columns:1.3fr .7fr}
-}
-.role-quote{
-  font-size:16px;color:var(--text);font-weight:500;line-height:1.55;
-  padding-left:1rem;border-left:2px solid var(--accent);margin-top:.75rem
-}
-.role-meta-box{
+/* STACK CHIPS */
+.stack-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.35rem}
+.stack-chip{
+  font-family:var(--mono);font-size:11.5px;color:var(--text2);
   background:var(--surface);border:1px solid var(--border);
-  border-radius:10px;padding:1.1rem;font-size:13px
+  padding:5px 11px;border-radius:7px;
 }
-.role-meta-box .rm-label{font-family:var(--mono);font-size:10px;color:var(--accent-txt);text-transform:uppercase;margin-bottom:6px}
 
-/* COMPARISON TABLE */
-.comp-wrap{margin-top:2.5rem;overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
-table.comp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
-table.comp th,table.comp td{padding:.95rem 1.1rem;text-align:left;border-bottom:1px solid var(--border)}
-table.comp th{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--text3);background:var(--surface)}
-table.comp td.col-pinha,table.comp th.col-pinha{background:var(--accent-bg);color:var(--text);font-weight:500}
-table.comp tr:last-child td{border-bottom:none}
-
-/* DIAGNOSTICO 1 SEMANA */
-.diag-timeline{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:.85rem;margin-top:2rem
+/* CONTACT BAR */
+.contact-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.75rem}
+.copy-feedback{
+  font-family:var(--mono);font-size:11.5px;color:var(--ok);
+  opacity:0;transition:opacity .2s;
 }
-.diag-step{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:11px;padding:1.2rem;position:relative
-}
-.diag-day{
-  font-family:var(--mono);font-size:11px;color:var(--accent-txt);
-  text-transform:uppercase;letter-spacing:.06em
-}
-.diag-step h3{margin-top:6px;font-size:14.5px}
-.diag-step p{font-size:13px;margin-top:6px}
+.copy-feedback.show{opacity:1}
 
-.tese{
-  margin-top:2rem;padding:1.6rem;border:1px solid var(--border);
-  border-radius:12px;background:var(--surface)
-}
-.tese p{color:var(--text);font-size:16.5px;line-height:1.6;font-weight:500}
-.tese .src{font-family:var(--mono);font-size:11px;color:var(--text3);margin-top:.75rem}
-
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
-.reveal.on{opacity:1;transform:none}
-
-footer{padding:3rem 0;font-size:13px;color:var(--text3)}
+/* FOOTER */
+footer{padding:2.5rem 0;font-size:13px;color:var(--text3)}
 footer a{color:var(--text2);text-decoration:none}
 footer a:hover{color:var(--text)}
 .foot-grid{display:flex;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;align-items:center}
 .foot-links{display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center}
-@media(max-width:680px){.nav-links a:not(.nav-cta){display:none}}
 </style>
 </head>
 <body>
@@ -518,16 +329,20 @@ footer a:hover{color:var(--text)}
       </svg>
       <span class="nav-wordmark">Pinha</span>
     </a>
-    <span class="nav-tag">Ping Hai · plataformas privadas de IA</span>
+    <span class="nav-tag">Ping Hai · sistemas privados de IA</span>
   </div>
   <div class="nav-links">
-    <a href="#simulador">Simulador</a>
-    <a href="#regulado">Dado regulado</a>
-    <a href="#provas">Matriz E1–E11</a>
-    <a href="#decisores">Para quem decide</a>
-    <a href="#contato">Diagnóstico</a>
-    <button class="icon-btn" id="theme" type="button" aria-label="Alternar tema" title="Alternar tema claro/escuro">◐</button>
-    <a href="#contato" class="nav-cta">Falar com a gente</a>
+    <a href="#arquitetura">Arquitetura</a>
+    <a href="#decisoes">Decisões</a>
+    <a href="#leitura">Leitura técnica</a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 3v18"/>
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" opacity=".25"/>
+      </svg>
+    </button>
+    <a href="#contato" class="nav-cta">Contato</a>
   </div>
 </nav>
 
@@ -540,51 +355,47 @@ footer a:hover{color:var(--text)}
     <div>
       <div class="hero-badge">
         <span class="dot"></span>
-        <span>Entregue e em produção · 11 entregáveis aceitos</span>
+        <span>Pinha · Ping Hai</span>
       </div>
 
-      <h1>Quando o filtro falha,<br>o portal devolve <em>503</em>.</h1>
+      <h1>Fronteira determinística<br>ao redor de modelos <em>probabilísticos</em>.</h1>
 
-      <p class="lead" style="margin-top:1.35rem">
-        Em vez de entregar o texto sem inspeção. Todo fornecedor diz que filtra a saída —
-        quase nenhum garante o que acontece <strong>quando o filtro falha</strong>. E antes disso,
-        o dado sensível não é filtrado na resposta: ele é <strong>removido antes de o documento
-        virar consulta</strong>.
+      <p class="lead" style="margin-top:1.25rem">
+        Pinha é uma plataforma privada de IA para consulta a documentos internos.
+        A premissa de engenharia é direta: privacidade não se garante em instrução de prompt —
+        ela precisa morar na arquitetura ao redor do modelo.
       </p>
 
-      <p class="lead" style="margin-top:.85rem">
-        É aí que a maioria dos projetos de IA corporativa trava — não na tecnologia, mas no
-        <strong>perímetro do dado</strong>. Montamos essa plataforma dentro da infraestrutura da
-        empresa, e ela já passou por aceite em produção.
+      <p class="lead" style="margin-top:.8rem">
+        Dados pessoais são removidos antes da indexação, o acesso documental é verificado por papel
+        antes da geração (<code>403</code>) e, quando o carimbo de saída está ausente, o portal
+        recusa a entrega (<code>503</code>).
       </p>
 
       <div class="hero-actions">
-        <a href="#simulador" class="btn btn-primary">Ver as 5 portas reagindo →</a>
-        <a href="#contato" class="btn btn-ghost">Diagnóstico de 1 semana</a>
+        <a href="#arquitetura" class="btn btn-primary">Explorar o fluxo →</a>
+        <a href="https://patrickcmserrano.github.io/blog/2026-10-22-ai-factory-privacidade-por-arquitetura/" target="_blank" rel="noopener" class="btn btn-ghost">Ler artigo técnico</a>
       </div>
     </div>
 
-    <!-- EMBLEMA BIO-MECÂNICO DA PINHA -->
-    <div class="pine-emblem-card" aria-label="Estrutura em camadas da Pinha">
-      <div class="pine-emblem-header">
-        <span>PERÍMETRO SOBERANO · AI FACTORY</span>
-        <span class="pine-emblem-status">● FAIL-CLOSED ATIVO</span>
+    <div class="pine-card" aria-label="Invariantes principais da arquitetura Pinha">
+      <div class="pine-header">
+        <span>PERÍMETRO · PINHA</span>
+        <span class="pine-status">● FAIL-CLOSED</span>
       </div>
       <div class="pine-svg-wrap">
-        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração geométrica das escamas protetoras da pinha">
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração geométrica das camadas da Pinha">
           <defs>
             <radialGradient id="seedGlow" cx="50%" cy="52%" r="48%">
-              <stop offset="0%" stop-color="#E5AB6E" stop-opacity="0.38"/>
-              <stop offset="65%" stop-color="#C88442" stop-opacity="0.08"/>
+              <stop offset="0%" stop-color="#E5AB6E" stop-opacity="0.34"/>
+              <stop offset="65%" stop-color="#C88442" stop-opacity="0.07"/>
               <stop offset="100%" stop-color="#C88442" stop-opacity="0"/>
             </radialGradient>
           </defs>
-          <!-- Anéis de defesa em profundidade -->
           <circle cx="110" cy="112" r="94" fill="none" stroke="var(--border)" stroke-dasharray="3 4" stroke-width="1"/>
           <circle cx="110" cy="112" r="74" fill="none" stroke="var(--border-hi)" stroke-width="1"/>
           <circle cx="110" cy="112" r="56" fill="url(#seedGlow)"/>
-          <!-- Escamas da Pinha -->
-          <g class="pine-scale" stroke="var(--accent)" stroke-width="1.35" fill="var(--surface-2)">
+          <g stroke="var(--accent)" stroke-width="1.35" fill="var(--surface-2)">
             <path d="M110 24 C86 48, 76 78, 110 102 C144 78, 134 48, 110 24 Z" fill-opacity=".85"/>
             <path d="M74 52 C54 78, 56 112, 92 128 C100 100, 92 72, 74 52 Z" fill-opacity=".8"/>
             <path d="M146 52 C166 78, 164 112, 128 128 C120 100, 128 72, 146 52 Z" fill-opacity=".8"/>
@@ -593,554 +404,229 @@ footer a:hover{color:var(--text)}
             <path d="M110 74 C82 102, 80 142, 110 172 C140 142, 138 102, 110 74 Z" fill="var(--accent-bg)" stroke="var(--accent-txt)" stroke-width="1.6"/>
             <path d="M84 142 C78 168, 92 188, 110 196 C128 188, 142 168, 136 142 C122 156, 98 156, 84 142 Z" fill-opacity=".9"/>
           </g>
-          <!-- Semente central -->
           <circle cx="110" cy="124" r="12" fill="var(--accent)" stroke="var(--text)" stroke-width="1.5"/>
           <circle cx="110" cy="124" r="4.5" fill="var(--text)"/>
         </svg>
       </div>
       <div class="pine-metrics">
         <div class="pine-metric">
-          <div class="k">Acesso sem papel</div>
+          <div class="k">Sem papel na coleção</div>
           <div class="v" style="color:var(--danger)">HTTP 403</div>
         </div>
         <div class="pine-metric">
-          <div class="k">Filtro sem carimbo</div>
+          <div class="k">Sem carimbo no portal</div>
           <div class="v" style="color:var(--warn)">HTTP 503</div>
         </div>
         <div class="pine-metric">
-          <div class="k">Admin lê conversa?</div>
-          <div class="v" style="color:var(--ok)">0 bytes</div>
+          <div class="k">Trilha de auditoria</div>
+          <div class="v" style="color:var(--ok)">Hash chain</div>
         </div>
         <div class="pine-metric">
-          <div class="k">Suíte de aceite</div>
+          <div class="k">Suíte automatizada</div>
           <div class="v">722 testes</div>
         </div>
       </div>
     </div>
   </div>
+</div>
+</section>
 
-  <!-- SIMULADOR INTERATIVO DE FRONTEIRA -->
-  <div class="sim-box" id="simulador">
-    <div class="sim-header">
+<!-- ARQUITETURA / FLUXO INTERATIVO -->
+<section id="arquitetura" class="full-bg">
+<div class="wrap">
+  <div class="section-label">Arquitetura de fronteira</div>
+  <h2>Cinco pontos de controle no caminho da requisição.</h2>
+  <p class="lead" style="margin-top:.75rem">
+    Em vez de confiar apenas na instrução do modelo, cada etapa valida uma regra objetiva antes
+    de passar o dado adiante.
+  </p>
+
+  <div class="flow-box">
+    <div class="flow-top">
       <div>
-        <div class="sim-title">⚡ Simulador Interativo de Fronteira (Fail-Closed)</div>
-        <div class="sim-subtitle">Clique em um cenário real abaixo para inspecionar como cada camada da arquitetura reage:</div>
+        <div class="flow-eyebrow">Diagrama interativo · Exemplo ilustrativo</div>
+        <div class="flow-note">Selecione um cenário para inspecionar como cada etapa reage (fluxo ilustrativo, sem dados reais).</div>
       </div>
-      <div class="sim-tabs" role="tablist" aria-label="Cenários de simulação">
-        <button type="button" class="sim-tab active" data-scenario="ok" role="tab" aria-selected="true">
-          <span>1. Consulta Autorizada</span>
-          <span class="badge-code">200 OK</span>
+      <div class="flow-tabs" role="tablist" aria-label="Cenários do fluxo">
+        <button type="button" class="flow-tab active" data-scenario="ok" role="tab" aria-selected="true">
+          <span>Autorizado</span><span class="flow-code">200</span>
         </button>
-        <button type="button" class="sim-tab" data-scenario="rbac" role="tab" aria-selected="false">
-          <span>2. Acesso Sem Papel</span>
-          <span class="badge-code">403 Block</span>
+        <button type="button" class="flow-tab" data-scenario="rbac" role="tab" aria-selected="false">
+          <span>Sem papel</span><span class="flow-code">403</span>
         </button>
-        <button type="button" class="sim-tab" data-scenario="pii" role="tab" aria-selected="false">
-          <span>3. Vazamento de PII / CPF</span>
-          <span class="badge-code">Sanitizado</span>
+        <button type="button" class="flow-tab" data-scenario="pii" role="tab" aria-selected="false">
+          <span>PII na entrada</span><span class="flow-code">Sanitizado</span>
         </button>
-        <button type="button" class="sim-tab" data-scenario="halt" role="tab" aria-selected="false">
-          <span>4. Queda do Filtro</span>
-          <span class="badge-code">503 Stop Chain</span>
+        <button type="button" class="flow-tab" data-scenario="halt" role="tab" aria-selected="false">
+          <span>Falha no filtro</span><span class="flow-code">503</span>
         </button>
       </div>
     </div>
 
-    <div class="sim-pipeline" id="sim-nodes">
-      <div class="sim-node state-pass" data-step="1">
-        <div class="sim-node-top">
-          <span class="sim-node-step">PORTÃO 01 · E4</span>
-          <span class="sim-node-pill" data-pill>AUTENTICADO</span>
-        </div>
-        <div class="sim-node-name">SSO & Diretório</div>
-        <div class="sim-node-desc" data-desc>Token OIDC federado ao diretório da empresa + papéis validados.</div>
+    <div class="pipeline" id="pipeline">
+      <div class="node pass" data-step="0">
+        <div class="node-top"><span class="node-step">01 · IDENTIDADE</span><span class="node-pill" data-pill>OK</span></div>
+        <div class="node-name">SSO &amp; Papéis</div>
+        <div class="node-desc" data-desc>Autenticação OIDC/Keycloak federada ao diretório corporativo (LDAP).</div>
       </div>
-
-      <div class="sim-node state-pass" data-step="2">
-        <div class="sim-node-top">
-          <span class="sim-node-step">PORTÃO 02 · E5</span>
-          <span class="sim-node-pill" data-pill>LIMPO</span>
-        </div>
-        <div class="sim-node-name">Ingestão Pré-Vetor</div>
-        <div class="sim-node-desc" data-desc>PII removido antes da indexação; falhas vão para quarentena.</div>
+      <div class="node pass" data-step="1">
+        <div class="node-top"><span class="node-step">02 · INGESTÃO</span><span class="node-pill" data-pill>LIMPO</span></div>
+        <div class="node-name">Limpeza pré-vetor</div>
+        <div class="node-desc" data-desc>Remoção de PII (Presidio) antes da indexação; falhas vão para quarentena.</div>
       </div>
-
-      <div class="sim-node state-pass" data-step="3">
-        <div class="sim-node-top">
-          <span class="sim-node-step">PORTÃO 03 · E5</span>
-          <span class="sim-node-pill" data-pill>AUTORIZADO</span>
-        </div>
-        <div class="sim-node-name">RAG Owner-Scoped</div>
-        <div class="sim-node-desc" data-desc>Recupera apenas trechos da coleção permitida ao papel do usuário.</div>
+      <div class="node pass" data-step="2">
+        <div class="node-top"><span class="node-step">03 · RECUPERAÇÃO</span><span class="node-pill" data-pill>PERMITIDO</span></div>
+        <div class="node-name">RAG por papel</div>
+        <div class="node-desc" data-desc>Busca híbrida (vetor + BM25) restrita às coleções do papel do usuário.</div>
       </div>
-
-      <div class="sim-node state-pass" data-step="4">
-        <div class="sim-node-top">
-          <span class="sim-node-step">PORTÃO 04 · E6</span>
-          <span class="sim-node-pill" data-pill>LOOPBACK</span>
-        </div>
-        <div class="sim-node-name">Inferência Soberana</div>
-        <div class="sim-node-desc" data-desc>Modelo roda na GPU local da instituição; zero saída para internet.</div>
+      <div class="node pass" data-step="3">
+        <div class="node-top"><span class="node-step">04 · INFERÊNCIA</span><span class="node-pill" data-pill>ROTEADO</span></div>
+        <div class="node-name">Roteador de modelos</div>
+        <div class="node-desc" data-desc>Roteamento por política e allowlist entre modelos configurados pela operação.</div>
       </div>
-
-      <div class="sim-node state-pass" data-step="5">
-        <div class="sim-node-top">
-          <span class="sim-node-step">PORTÃO 05 · E7/E8</span>
-          <span class="sim-node-pill" data-pill>CARIMBADO</span>
-        </div>
-        <div class="sim-node-name">Saída & Auditoria</div>
-        <div class="sim-node-desc" data-desc>Inspeção final + carimbo de saída obrigatório + hash encadeado.</div>
+      <div class="node pass" data-step="4">
+        <div class="node-top"><span class="node-step">05 · PORTAL</span><span class="node-pill" data-pill>CARIMBADO</span></div>
+        <div class="node-name">Saída &amp; Auditoria</div>
+        <div class="node-desc" data-desc>Validação de egress-stamp no portal e registro de metadados em hash chain.</div>
       </div>
     </div>
 
-    <div class="sim-terminal">
-      <div>
-        <div class="sim-verdict-label" id="sim-v-label">COMPORTAMENTO VERIFICADO EM PRODUÇÃO (E3–E9)</div>
-        <div class="sim-verdict-title" id="sim-v-title">✅ Resposta entregue com ancoragem documental e carimbo de fronteira</div>
-        <div class="sim-verdict-body" id="sim-v-body">
-          O colaborador consulta os documentos do próprio setor em português. O modelo responde ancorado nos trechos autorizados, o portal valida o carimbo de saída (<code>egress-stamp</code>) e grava o evento na trilha de auditoria sem armazenar o texto da conversa para o administrador.
-        </div>
-      </div>
-      <div class="sim-audit-box" aria-label="Registro simulado da trilha de auditoria">
-        <div class="sim-audit-line"><span>status_http:</span><span id="sim-a-status" class="val-ok">200 OK</span></div>
-        <div class="sim-audit-line"><span>egress_stamp:</span><span id="sim-a-stamp" class="val-ok">valid (sha256:9f8a…3c1b)</span></div>
-        <div class="sim-audit-line"><span>rede_externa:</span><span id="sim-a-net">0 bytes (loopback only)</span></div>
-        <div class="sim-audit-line"><span>admin_le_chat:</span><span id="sim-a-admin" class="val-ok">false (metadados apenas)</span></div>
-        <div class="sim-audit-line"><span>audit_chain:</span><span id="sim-a-chain" class="val-ok">INTEGRITY_VERIFIED</span></div>
+    <div class="flow-detail">
+      <div class="flow-detail-label" id="fd-label">EXEMPLO ILUSTRATIVO · CENÁRIO 1</div>
+      <div class="flow-detail-title" id="fd-title">200 OK — Resposta entregue com ancoragem documental e carimbo de saída</div>
+      <div class="flow-detail-body" id="fd-body">
+        O usuário autenticado consulta apenas coleções permitidas ao seu papel. O portal valida o carimbo de saída (<code>egress-stamp</code>) antes de exibir a resposta e grava apenas os metadados do evento na trilha de auditoria.
       </div>
     </div>
   </div>
 </div>
 </section>
 
-<!-- DADO REGULADO -->
-<section id="regulado" class="full-bg">
-<div class="wrap reveal">
-  <div class="section-label">Onde o projeto trava de verdade</div>
-  <h2>O dado não pode sair.<br>Mas a IA precisa dele.</h2>
+<!-- DECISÕES DE ENGENHARIA -->
+<section id="decisoes">
+<div class="wrap">
+  <div class="section-label">Decisões de engenharia</div>
+  <h2>O que foi projetado para não depender de boa vontade.</h2>
   <p class="lead" style="margin-top:.75rem">
-    Em qualquer setor com dado regulado, a pergunta nunca é <em>"a IA funciona?"</em>. É
-    <strong>"esse dado pode sair daqui?"</strong> — e quase sempre a resposta é não. Não por política
-    interna: por contrato com terceiro, por regulação, por sigilo. É aí que a maioria dos pilotos
-    morre, e não é por falta de tecnologia.
+    Quatro escolhas centrais que guiaram a construção da plataforma.
   </p>
 
   <div class="cards-grid">
-    <div class="card">
+    <article class="card">
       <div class="card-top">
-        <span class="card-icon">📄</span>
-        <span class="card-tag">Sigilo contratual</span>
+        <span class="card-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span class="card-tag">Ingestão</span>
       </div>
-      <h3>O documento que não pode passar por nuvem de terceiro</h3>
-      <p>Contrato, laudo, parecer, engenharia proprietária. O dado é de terceiro, e o instrumento jurídico não permite que ele saia — nem para um fornecedor que promete não guardar.</p>
-    </div>
-    <div class="card">
+      <h3>Higienização antes do índice vetorial</h3>
+      <p>Dados pessoais são detectados e removidos antes de o documento virar vetor de busca. Arquivos que falham nessa etapa são isolados em quarentena em vez de entrar no índice.</p>
+    </article>
+
+    <article class="card">
       <div class="card-top">
-        <span class="card-icon">🔍</span>
+        <span class="card-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </span>
+        <span class="card-tag">HTTP 403</span>
+      </div>
+      <h3>Autorização na consulta, não no prompt</h3>
+      <p>A permissão por papel é verificada na camada de recuperação (RAG <em>owner-scoped</em>). Sem o papel daquela coleção, a requisição recebe <code>403</code> e o trecho nem chega à janela do modelo.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="card-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M4.93 4.93l14.14 14.14"/></svg>
+        </span>
+        <span class="card-tag">HTTP 503</span>
+      </div>
+      <h3>Falha fechada na saída do portal</h3>
+      <p>Na saída do portal, a resposta precisa carregar o carimbo de inspeção (<code>egress-stamp</code>). Se o filtro falhar ou o carimbo estiver ausente, o portal recusa a entrega com <code>503</code>.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="card-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </span>
         <span class="card-tag">Auditoria</span>
       </div>
-      <h3>A trilha que não pode ler o conteúdo</h3>
-      <p>Conformidade exige rastrear quem fez o quê. Mas o operador do sistema não pode ler as conversas — o que a maioria dos produtos resolve pedindo que você confie no administrador.</p>
-    </div>
-    <div class="card">
-      <div class="card-top">
-        <span class="card-icon">🚧</span>
-        <span class="card-tag">Perímetro por papel</span>
-      </div>
-      <h3>O acervo que só parte da empresa pode ver</h3>
-      <p>Diretoria, jurídico, engenharia e operação não compartilham tudo entre si. Um assistente único que responde de tudo é um vazamento cruzado esperando acontecer.</p>
-    </div>
-    <div class="card">
-      <div class="card-top">
-        <span class="card-icon">🧪</span>
-        <span class="card-tag">Piloto eterno</span>
-      </div>
-      <h3>O projeto que nunca sai do ambiente de teste</h3>
-      <p>Ou o time de TI libera o dado e assume o risco inteiro sozinho, ou o piloto fica isolado para sempre. É o resultado mais comum — e o que menos aparece no relatório.</p>
-    </div>
+      <h3>Rastreabilidade sem expor o chat</h3>
+      <p>A trilha de auditoria registra metadados de operação em formato <em>append-only</em> com cadeia de hashes verificável, sem entregar o texto das conversas ao administrador.</p>
+    </article>
   </div>
 
-  <div class="hl" style="margin-top:1.75rem">
-    <p><strong>O que muda aqui:</strong> o perímetro foi premissa de projeto, não configuração posterior. O sensível é removido <em>antes</em> de o documento virar consulta; o acesso é negado por padrão; e quando a inspeção de saída não consegue carimbar a resposta, o portal trava. O resultado prático: <strong>o piloto roda com a identidade e a rede da casa</strong>, não num ambiente paralelo com vida própria.</p>
+  <div style="margin-top:2.5rem">
+    <div class="section-label">Stack principal</div>
+    <div class="stack-list">
+      <span class="stack-chip">Go (roteador)</span>
+      <span class="stack-chip">Python</span>
+      <span class="stack-chip">PostgreSQL + pgvector</span>
+      <span class="stack-chip">Keycloak / OIDC</span>
+      <span class="stack-chip">OpenLDAP</span>
+      <span class="stack-chip">Presidio</span>
+      <span class="stack-chip">Open WebUI</span>
+      <span class="stack-chip">vLLM + Slurm</span>
+      <span class="stack-chip">FreeBSD Jails + ZFS</span>
+      <span class="stack-chip">WireGuard</span>
+    </div>
   </div>
 </div>
 </section>
 
-<!-- COMO FUNCIONA -->
-<section id="como">
-<div class="wrap reveal">
-  <div class="section-label">O que está por baixo</div>
-  <h2>Privacidade por arquitetura,<br>não por cláusula de contrato.</h2>
+<!-- LEITURA TÉCNICA E CONTATO -->
+<section id="leitura" class="full-bg">
+<div class="wrap">
+  <div class="section-label">Leitura técnica</div>
+  <h2>Documentação aberta de arquitetura.</h2>
   <p class="lead" style="margin-top:.75rem">
-    Modelos de linguagem são probabilísticos por natureza. Escrever <em>"não revele dados confidenciais"</em> num prompt de sistema é um erro de engenharia. Para usar IA sobre documentos críticos, toda a fronteira ao redor do modelo precisa ser <strong>determinística e falhar fechada</strong>.
+    As decisões de isolamento, sanitização, roteamento e validação automatizada estão descritas
+    nos textos técnicos abaixo.
   </p>
 
   <div class="cards-grid">
-    <div class="card">
+    <article class="card">
       <div class="card-top">
-        <span class="card-icon">🧼</span>
-        <span class="card-tag">Pré-Vetor</span>
+        <span class="card-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </span>
+        <span class="card-tag">Artigo</span>
       </div>
-      <h3>Limpeza antes do índice</h3>
-      <p>Antes de qualquer documento virar vetor de busca, dados pessoais e sensíveis são detectados e removidos. O arquivo que falha nessa revisão nunca entra no índice — vai direto para quarentena criptografada.</p>
-      <div class="card-foot"><b>Garantia:</b> o banco vetorial não armazena o que o modelo não deve repetir.</div>
-    </div>
-    <div class="card">
+      <h3>Privacidade não é política, é arquitetura</h3>
+      <p>Decisões de sistema operacional, sanitização pré-vetor, roteamento em Go e verificação da fronteira.</p>
+      <div class="card-foot">
+        <a href="https://patrickcmserrano.github.io/blog/2026-10-22-ai-factory-privacidade-por-arquitetura/" target="_blank" rel="noopener">Ler artigo completo →</a>
+      </div>
+    </article>
+
+    <article class="card">
       <div class="card-top">
-        <span class="card-icon">🔒</span>
-        <span class="card-tag">HTTP 403 Provado</span>
+        <span class="card-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </span>
+        <span class="card-tag">Arquitetura</span>
       </div>
-      <h3>Acesso por papel, negado por padrão</h3>
-      <p>A autorização é verificada na consulta antes de montar o contexto. Sem o papel exigido para aquela coleção documental, a requisição recebe <code>403</code> e o trecho jamais entra na janela do modelo.</p>
-      <div class="card-foot"><b>Garantia:</b> zero vazamento cruzado entre áreas ou diretorias.</div>
-    </div>
-    <div class="card">
-      <div class="card-top">
-        <span class="card-icon">🎫</span>
-        <span class="card-tag">HTTP 503 Stop Chain</span>
+      <h3>Ficha técnica da Pinha (Ping Hai)</h3>
+      <p>Topologia dos componentes, separação entre plano de contexto, roteamento e execução de modelos.</p>
+      <div class="card-foot">
+        <a href="https://patrickcmserrano.github.io/trabalho/ai-factory/" target="_blank" rel="noopener">Ver ficha técnica →</a>
       </div>
-      <h3>Portão de saída não contornável</h3>
-      <p>Toda resposta gerada atravessa uma inspeção final que anexa um carimbo criptográfico de saída. Se o serviço de limpeza cair ou o carimbo estiver ausente, o portal trava com <code>503</code> em vez de entregar o texto cru.</p>
-      <div class="card-foot"><b>Garantia:</b> na dúvida ou na falha, o dado nunca atravessa a porta.</div>
-    </div>
-    <div class="card">
-      <div class="card-top">
-        <span class="card-icon">🕵️</span>
-        <span class="card-tag">Hash Encadeado</span>
-      </div>
-      <h3>Nem o administrador lê o chat</h3>
-      <p>A trilha de auditoria registra quem fez o quê, quando e em qual recurso, com hashes encadeados e verificação criptográfica de integridade — sem expor o texto das conversas ao operador do sistema.</p>
-      <div class="card-foot"><b>Garantia:</b> conformidade auditável sem espionagem interna.</div>
-    </div>
-    <div class="card">
-      <div class="card-top">
-        <span class="card-icon">🖥️</span>
-        <span class="card-tag">vLLM + Slurm + Router</span>
-      </div>
-      <h3>Frota própria e roteamento resiliente</h3>
-      <p>Os modelos rodam na GPU da instituição (apenas em loopback/rede privada), com roteador único que gerencia fila, circuit breaker, fallback e curadoria — restringindo modelos pesados a administradores.</p>
-      <div class="card-foot"><b>Garantia:</b> previsibilidade financeira e soberania de inferência.</div>
-    </div>
-    <div class="card">
-      <div class="card-top">
-        <span class="card-icon">🪪</span>
-        <span class="card-tag">Keycloak + LDAP/AD</span>
-      </div>
-      <h3>A identidade é a que a empresa já tem</h3>
-      <p>Login federado diretamente ao diretório corporativo existente. Ninguém cria cadastro paralelo ou senha nova: quando um colaborador é desligado no diretório, seu acesso à IA é revogado no mesmo instante.</p>
-      <div class="card-foot"><b>Garantia:</b> zero contas órfãs e governança centralizada de TI.</div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- PROVAS & MATRIZ E1-E11 -->
-<section id="provas" class="full-muted">
-<div class="wrap reveal">
-  <div class="section-label">Provas, não adjetivos</div>
-  <h2>Em engenharia crítica,<br>afirmação sem evidência não vale nada.</h2>
-  <p class="lead" style="margin-top:.75rem">
-    A plataforma foi entregue e aceita em produção para um centro de tecnologia e inovação sobre
-    <strong>11 entregáveis formais (E1 a E11)</strong>, respaldados por uma suíte automatizada de
-    <strong>722 testes (0 falhas)</strong> e <strong>33 provas gravadas em vídeo</strong> contra o ambiente real.
-  </p>
-
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-val">403</div>
-      <div class="stat-lbl">Bloqueio imediato para usuário sem papel sobre a coleção documental — provado em teste E2E</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val">503</div>
-      <div class="stat-lbl">Bloqueio automático da Stop Chain quando o carimbo de saída está ausente: falha fechada</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val">722 / 0</div>
-      <div class="stat-lbl">Testes automatizados passando com zero falhas no pacote de validação e baseline (E10)</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val">33 vídeos</div>
-      <div class="stat-lbl">Evidências gravadas no ambiente real cobrindo login, revogação, RAG, redação e auditoria</div>
-    </div>
+    </article>
   </div>
 
-  <div class="hl">
-    <p><strong>Por que o erro 503 importa tanto para o jurídico e para o CISO:</strong> qualquer fornecedor pode dizer que filtra a saída. O que quase nenhum garante é o que acontece <em>quando o filtro falha</em>. Na Pinha, se o serviço de inspeção não carimbar a resposta, o portal recusa a entrega com <code>503</code>. É a diferença entre uma promessa e uma trava física.</p>
-  </div>
-
-  <!-- EXPLORADOR INTERATIVO E1-E11 -->
-  <div style="margin-top:3rem">
-    <h3 style="font-size:18px">Explore a Matriz de Aceite em Produção (E1–E11)</h3>
-    <p style="font-size:13.5px;margin-top:4px">Filtre os 11 entregáveis para ver o risco corporativo eliminado e a evidência técnica verificada em cada um:</p>
-
-    <div class="filter-bar" role="tablist" aria-label="Filtrar entregáveis E1 a E11">
-      <button type="button" class="filter-btn active" data-filter="all">Todos os 11 entregáveis</button>
-      <button type="button" class="filter-btn" data-filter="sec">Segurança, Fronteira & Identidade (E1, E3, E4, E7, E8)</button>
-      <button type="button" class="filter-btn" data-filter="ai">Conhecimento & Inferência (E5, E6)</button>
-      <button type="button" class="filter-btn" data-filter="ops">Infraestrutura, Auditoria & Operação (E2, E9, E10, E11)</button>
-    </div>
-
-    <div class="e-grid" id="e-grid">
-      <article class="e-card" data-cat="sec">
-        <div class="e-head"><span class="e-id">E1</span><span class="e-status">✓ Aceito · Dossiê</span></div>
-        <div class="e-title">Dossiê de Escopo e Governança</div>
-        <div class="e-risk">Elimina o uso de IA sem fronteiras de responsabilidade (*shadow IT* e responsabilidade civil indefinida).</div>
-        <div class="e-proof"><b>Prova:</b> Matriz de papéis e classificação codificada no sistema + dossiê formal de governança aceito.</div>
-      </article>
-
-      <article class="e-card" data-cat="ops">
-        <div class="e-head"><span class="e-id">E2</span><span class="e-status">✓ Aceito · Infra</span></div>
-        <div class="e-title">Ambiente Dedicado e Isolado</div>
-        <div class="e-risk">Elimina vazamento de propriedade intelectual em nuvem multi-tenant pública.</div>
-        <div class="e-proof"><b>Prova:</b> Host FreeBSD dedicado com jaulas VNET isoladas, túneis WireGuard e volumes ZFS criptografados (AES-256-GCM).</div>
-      </article>
-
-      <article class="e-card" data-cat="sec">
-        <div class="e-head"><span class="e-id">E3</span><span class="e-status">✓ Aceito · Vídeo E2E</span></div>
-        <div class="e-title">Portal Seguro de Uso Corporativo</div>
-        <div class="e-risk">Substitui o uso clandestino de chats públicos por um canal único homologado pela empresa.</div>
-        <div class="e-proof"><b>Prova:</b> Fluxo completo validado em navegador (SSO, upload seguro, chat e bloqueio de rotas administrativas).</div>
-      </article>
-
-      <article class="e-card" data-cat="sec">
-        <div class="e-head"><span class="e-id">E4</span><span class="e-status">✓ Aceito · Vídeo E2E</span></div>
-        <div class="e-title">Identidade Federada, Papéis e Revogação</div>
-        <div class="e-risk">Impede que ex-colaboradores ou setores não autorizados acessem documentos acima do seu nível.</div>
-        <div class="e-proof"><b>Prova:</b> Federação OIDC/Keycloak + diretório LDAP com revogação imediata validada por suíte E2E.</div>
-      </article>
-
-      <article class="e-card" data-cat="ai">
-        <div class="e-head"><span class="e-id">E5</span><span class="e-status">✓ Aceito · 8 Vídeos</span></div>
-        <div class="e-title">Base de Conhecimento Governada (RAG)</div>
-        <div class="e-risk">Elimina vazamento cruzado entre setores e respostas sem lastro documental.</div>
-        <div class="e-proof"><b>Prova:</b> Recuperação híbrida (vetor + BM25) owner-scoped retornando HTTP 403 para usuário sem papel + limpeza pré-vetor.</div>
-      </article>
-
-      <article class="e-card" data-cat="ai">
-        <div class="e-head"><span class="e-id">E6</span><span class="e-status">✓ Aceito · 4/4 P0</span></div>
-        <div class="e-title">Orquestração e Inferência Soberana</div>
-        <div class="e-risk">Elimina faturas imprevisíveis por token em dólar e dependência cega de APIs externas.</div>
-        <div class="e-proof"><b>Prova:</b> Teste de negação de egress (4/4 cenários P0): inferência local toca apenas loopback/malha privada; zero rede externa silenciosa.</div>
-      </article>
-
-      <article class="e-card" data-cat="sec">
-        <div class="e-head"><span class="e-id">E7</span><span class="e-status">✓ Aceito · 5 Vídeos</span></div>
-        <div class="e-title">Portal de Saída Não Contornável</div>
-        <div class="e-risk">Impede exfiltração de dados sensíveis por prompt injection ou resposta do assistente.</div>
-        <div class="e-proof"><b>Prova:</b> Inspeção ativa na saída redigindo PII no turno do assistente + exigência de carimbo de fronteira.</div>
-      </article>
-
-      <article class="e-card" data-cat="sec">
-        <div class="e-head"><span class="e-id">E8</span><span class="e-status">✓ Aceito · Vídeo MP4</span></div>
-        <div class="e-title">Stop Chain / Trava Fail-Closed</div>
-        <div class="e-risk">Elimina o risco de uma falha silenciosa de filtro deixar o sistema aberto (*fail-open*).</div>
-        <div class="e-proof"><b>Prova:</b> Teste de injeção de falha (`egress-stamp.mp4`): resposta sem carimbo retorna HTTP 503 e bloqueia a saída.</div>
-      </article>
-
-      <article class="e-card" data-cat="ops">
-        <div class="e-head"><span class="e-id">E9</span><span class="e-status">✓ Aceito · Vídeo MP4</span></div>
-        <div class="e-title">Trilha de Auditoria Imutável</div>
-        <div class="e-risk">Garante rastreabilidade para conformidade e auditoria sem permitir que o admin leia conversas.</div>
-        <div class="e-proof"><b>Prova:</b> Ledger append-only de metadados com cadeia de hashes verificável ao vivo em <code>GET /v1/admin/audit/integrity</code>.</div>
-      </article>
-
-      <article class="e-card" data-cat="ops">
-        <div class="e-head"><span class="e-id">E10</span><span class="e-status">✓ Aceito · 722 Testes</span></div>
-        <div class="e-title">Pacote de Validação e Baseline</div>
-        <div class="e-risk">Evita sistemas que funcionam na demonstração mas degradam sob carga real.</div>
-        <div class="e-proof"><b>Prova:</b> Suíte de 722 testes (0 falhas) + baseline de throughput medida (TTFT 0,42s e até 507 tok/s agregados).</div>
-      </article>
-
-      <article class="e-card" data-cat="ops">
-        <div class="e-head"><span class="e-id">E11</span><span class="e-status">✓ Aceito · Runbooks</span></div>
-        <div class="e-title">Automação, Operação e Handover</div>
-        <div class="e-risk">Elimina o *vendor lock-in* operacional de ficar refém eterno de consultoria externa.</div>
-        <div class="e-proof"><b>Prova:</b> Deploy automatizado *one-command fail-closed* em 4 fases com smoke tests, telemetria de custos e runbooks completos.</div>
-      </article>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- PARA QUEM DECIDE (STAKEHOLDERS & COMPARATIVO) -->
-<section id="decisores" class="full-bg">
-<div class="wrap reveal">
-  <div class="section-label">Na mesa de decisão</div>
-  <h2>O que destrava cada cadeira do comitê.</h2>
-  <p class="lead" style="margin-top:.75rem">
-    Projetos de IA corporativa travam porque a produtividade que a diretoria pede bate de frente com o veto de segurança do jurídico e a imprevisibilidade de custos do financeiro. Veja como a arquitetura responde a cada decisor:
-  </p>
-
-  <div class="role-tabs" role="tablist" aria-label="Visão por decisor">
-    <button type="button" class="role-tab active" data-role="cto" role="tab" aria-selected="true">
-      <div class="r-kicker">Engenharia & Arquitetura</div>
-      <div class="r-name">💻 CTO / Head de TI</div>
-    </button>
-    <button type="button" class="role-tab" data-role="ciso" role="tab" aria-selected="false">
-      <div class="r-kicker">Segurança & Conformidade</div>
-      <div class="r-name">🛡️ CISO / DPO / Jurídico</div>
-    </button>
-    <button type="button" class="role-tab" data-role="cfo" role="tab" aria-selected="false">
-      <div class="r-kicker">Orçamento & Patrimônio</div>
-      <div class="r-name">💰 CFO / Financeiro</div>
-    </button>
-    <button type="button" class="role-tab" data-role="ceo" role="tab" aria-selected="false">
-      <div class="r-kicker">Estratégia & Governança</div>
-      <div class="r-name">🏛️ CEO / Diretoria</div>
-    </button>
-  </div>
-
-  <div class="role-panel" id="role-panel">
-    <div>
-      <div class="section-label" id="rp-kicker" style="margin-bottom:.35rem">VISÃO DO CTO / ENGENHARIA</div>
-      <h3 style="font-size:19px" id="rp-title">Sistemas determinísticos em torno de modelos probabilísticos — sem caixa-preta.</h3>
-      <p style="margin-top:.6rem;font-size:14.5px" id="rp-body">
-        Você não recebe um SaaS fechado nem uma gambiarra de scripts. A plataforma separa claramente o Plano de Contexto (RAG híbrido owner-scoped sobre Postgres/pgvector + banco transacional), o Roteador de Inferência (circuit breaker, retry, teto de gastos) e o Plano de Execução (vLLM sob Slurm em jaulas FreeBSD VNET isoladas), integrados ao Open WebUI e ao seu diretório LDAP/OIDC.
-      </p>
-      <div class="role-quote" id="rp-quote">
-        “Quando um modelo novo sai, você troca o peso no Slurm em minutos — mas a identidade, o isolamento de rede, a limpeza pré-vetor e a barreira fail-closed permanecem intactos.”
-      </div>
-    </div>
-    <div class="role-meta-box">
-      <div class="rm-label">Entregáveis que respondem a esta cadeira</div>
-      <div id="rp-proofs" style="color:var(--text2);line-height:1.65;font-size:13px">
-        • <strong>E4:</strong> Federação OIDC/Keycloak + LDAP sem senhas paralelas.<br>
-        • <strong>E5:</strong> RAG híbrido owner-scoped com vetores no mesmo backup do banco.<br>
-        • <strong>E6:</strong> Roteador com fallback e inferência local em loopback.<br>
-        • <strong>E10 & E11:</strong> 722 testes automatizados + deploy 1-comando fail-closed e runbooks de handover.
-      </div>
-    </div>
-  </div>
-
-  <!-- TABELA COMPARATIVA -->
-  <div class="comp-wrap">
-    <table class="comp">
-      <thead>
-        <tr>
-          <th>Critério de Decisão</th>
-          <th>SaaS / Copilots de Prateleira</th>
-          <th>Construir do Zero Internamente</th>
-          <th class="col-pinha">Plataforma Privada Pinha</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Onde ficam os documentos e vetores</strong></td>
-          <td>Nuvem de terceiros (fora do perímetro)</td>
-          <td>Na empresa (após meses de integração)</td>
-          <td class="col-pinha">100% na infraestrutura da empresa desde o dia 1</td>
-        </tr>
-        <tr>
-          <td><strong>Comportamento quando um filtro falha</strong></td>
-          <td>Geralmente <em>fail-open</em> ou opaco</td>
-          <td>Depende de engenharia própria dedicada</td>
-          <td class="col-pinha">Stop Chain <em>fail-closed</em> (HTTP 503 provado em vídeo)</td>
-        </tr>
-        <tr>
-          <td><strong>Acesso do administrador às conversas</strong></td>
-          <td>Visível no painel admin do fornecedor</td>
-          <td>Frequentemente salvo em texto puro em logs</td>
-          <td class="col-pinha">Zero leitura de conversa pelo admin (só metadados + hash)</td>
-        </tr>
-        <tr>
-          <td><strong>Previsibilidade financeira</strong></td>
-          <td>Cobrança variável em dólar por assento/token</td>
-          <td>Desvio de engenheiros seniores do core business</td>
-          <td class="col-pinha">Capacidade sob seu controle + teto rígido de roteamento</td>
-        </tr>
-        <tr>
-          <td><strong>Evidência para o Comitê / Compliance</strong></td>
-          <td>Termos de uso genéricos do fornecedor</td>
-          <td>Precisa ser construída do zero</td>
-          <td class="col-pinha">Pacote E1–E11 com 722 testes e 33 provas em vídeo</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-</section>
-
-<!-- DIAGNÓSTICO DE 1 SEMANA -->
-<section id="diagnostico">
-<div class="wrap reveal">
-  <div class="section-label">A porta de entrada</div>
-  <h2>Diagnóstico de Exposição e Custo em 1 Semana.</h2>
-  <p class="lead" style="margin-top:.75rem">
-    Você não precisa começar contratando uma implantação completa no escuro. Se a sua empresa já usa IA (oficialmente ou por conta própria dos times), você provavelmente <strong>não sabe quanto ela custa por tarefa, nem quais dados já saíram de casa</strong>. Em uma semana, entregamos os números e o mapa de arquitetura.
-  </p>
-
-  <div class="diag-timeline">
-    <div class="diag-step">
-      <div class="diag-day">Dia 1 · 90 minutos</div>
-      <h3>Reunião de Escopo</h3>
-      <p>Mapeamento das ferramentas atuais, fluxos de documentos, diretório de identidade (AD/LDAP/SSO) e fronteiras críticas do negócio.</p>
-    </div>
-    <div class="diag-step">
-      <div class="diag-day">Dia 2 · Zero Intrusão</div>
-      <h3>Coleta Sem Instalar Nada</h3>
-      <p>Leitura de faturas de inferência, arquitetura atual e classes de documentos — sem exigir acesso à produção nem instalar agentes.</p>
-    </div>
-    <div class="diag-step">
-      <div class="diag-day">Dias 3 e 4 · Régua Real</div>
-      <h3>Análise Instrumentada</h3>
-      <p>Avaliamos seus dados com a mesma régua de telemetria de custo por milhão de tokens, RBAC e fronteira de saída da nossa plataforma.</p>
-    </div>
-    <div class="diag-step">
-      <div class="diag-day">Dia 5 · Entregável Executivo</div>
-      <h3>Os 4 Mapas + Priorização</h3>
-      <p>Entrega do relatório objetivo (8–12 páginas) com Mapa de Exposição, Mapa de Custo, Mapa de Identidade e Plano de Ação.</p>
-    </div>
-  </div>
-
-  <div class="hl" style="margin-top:1.75rem">
-    <p><strong>Pronto para levar ao comitê:</strong> o relatório é desenhado para o CTO apresentar à diretoria, ao jurídico e ao financeiro — e se a empresa avançar para a implementação da plataforma em até 30 dias, o valor do diagnóstico é <strong>integralmente abatido</strong> do projeto.</p>
-  </div>
-</div>
-</section>
-
-<!-- CONTATO -->
-<section id="contato">
-<div class="wrap reveal">
-  <div class="section-label">Próximo passo</div>
-  <h2>Já construímos isso uma vez.<br>Está rodando em produção.</h2>
-  <p class="lead" style="margin-top:.75rem">
-    Se a sua empresa já esbarrou em privacidade, bloqueio de compliance, custo de inferência ou integração de identidade ao tentar colocar documentos internos num chat de IA, vale conversar. O primeiro passo é uma conversa técnica de 30 minutos — sem slides genéricos de venda.
-  </p>
-  <div class="hero-actions">
-    <a href="mailto:contato@pinha.dev" class="btn btn-primary">Agendar conversa por e-mail (contato@pinha.dev) →</a>
-    <a href="https://www.linkedin.com/in/patrickcmserrano/" target="_blank" rel="noopener" class="btn btn-ghost">Falar no LinkedIn</a>
-  </div>
-
-  <!-- LEITURA TÉCNICA -->
-  <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)">
-    <div class="section-label">Engenharia aberta</div>
-    <p style="font-size:14.5px;max-width:640px;margin-top:.35rem">
-      Acreditamos em transparência técnica. Publicamos as decisões de sistema operacional, sanitização de dados,
-      roteamento em Go e indexação determinística que sustentam a plataforma:
+  <div id="contato" style="margin-top:3.25rem;padding-top:2.25rem;border-top:1px solid var(--border)">
+    <div class="section-label">Contato</div>
+    <h2>Quer conversar sobre a arquitetura ou sobre um projeto?</h2>
+    <p class="lead" style="margin-top:.65rem">
+      Se você está avaliando meu trabalho em engenharia de IA ou quer trocar ideia sobre sistemas privados com LLM, é só chamar.
     </p>
-    <div class="cards-grid" style="margin-top:1.4rem">
-      <div class="card">
-        <div class="card-top">
-          <span class="card-icon">📄</span>
-          <span class="card-tag">Artigo Técnico #1</span>
-        </div>
-        <h3>Privacidade Não é Política, é Arquitetura</h3>
-        <p>Como construímos a plataforma privada de IA sobre FreeBSD Jails (VNET), WireGuard, ZFS criptografado, vLLM e Slurm — e como provamos os entregáveis E1–E11.</p>
-        <div class="card-foot">
-          <a href="https://patrickcmserrano.github.io/blog/2026-10-22-ai-factory-privacidade-por-arquitetura/" style="color:var(--accent-txt);text-decoration:none;font-weight:600">Ler artigo completo no blog →</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <span class="card-icon">📐</span>
-          <span class="card-tag">Estudo de Caso & Diagramas</span>
-        </div>
-        <h3>Ficha Técnica da AI Factory (Ping Hai)</h3>
-        <p>Explore o estudo de caso interativo com a topologia da plataforma, detalhes de orquestração híbrida de GPUs e governança documental.</p>
-        <div class="card-foot">
-          <a href="https://patrickcmserrano.github.io/trabalho/ai-factory/" style="color:var(--accent-txt);text-decoration:none;font-weight:600">Ver arquitetura detalhada →</a>
-        </div>
-      </div>
+    <div class="contact-row">
+      <a href="mailto:contato@pinha.dev" class="btn btn-primary">contato@pinha.dev →</a>
+      <button type="button" class="btn btn-ghost" id="copy-email">Copiar e-mail</button>
+      <a href="https://www.linkedin.com/in/patrickcmserrano/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://patrickcmserrano.github.io/" target="_blank" rel="noopener" class="btn btn-ghost">Portfólio</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite">E-mail copiado.</span>
     </div>
   </div>
 </div>
@@ -1150,11 +636,11 @@ footer a:hover{color:var(--text)}
 
 <footer>
 <div class="wrap foot-grid">
-  <span><strong>Pinha</strong> · Plataforma privada de IA por <strong>Ping Hai (平海)</strong></span>
+  <span><strong>Pinha</strong> · por <strong>Ping Hai</strong></span>
   <div class="foot-links">
-    <a href="https://patrickcmserrano.github.io/trabalho/ai-factory/">Arquitetura</a>
-    <a href="https://patrickcmserrano.github.io/blog/2026-10-22-ai-factory-privacidade-por-arquitetura/">Artigo Técnico</a>
-    <a href="https://patrickcmserrano.github.io/">Portfólio Patrick Serrano</a>
+    <a href="#arquitetura">Arquitetura</a>
+    <a href="#decisoes">Decisões</a>
+    <a href="https://patrickcmserrano.github.io/" target="_blank" rel="noopener">Patrick Serrano</a>
     <a href="#top">↑ Topo</a>
   </div>
 </div>
@@ -1162,192 +648,126 @@ footer a:hover{color:var(--text)}
 
 <script>
 (function(){
-  /* 1. Scroll reveal */
-  var r=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var o=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}});
-    },{threshold:.1});
-    r.forEach(function(el){o.observe(el)});
-  }else{r.forEach(function(el){el.classList.add('on')})}
-
-  /* 2. Theme toggle */
-  var b=document.getElementById('theme');
-  try{
-    var saved=localStorage.getItem('mode');
-    if(saved){document.documentElement.setAttribute('data-theme',saved)}
-  }catch(e){}
-  b.addEventListener('click',function(){
-    var cur=document.documentElement.getAttribute('data-theme');
-    var sysDark=!window.matchMedia('(prefers-color-scheme: light)').matches;
-    var next=(cur==='dark'||(!cur&&sysDark))?'light':'dark';
-    document.documentElement.setAttribute('data-theme',next);
-    try{localStorage.setItem('mode',next)}catch(e){}
+  /* Theme toggle */
+  var themeBtn = document.getElementById('theme');
+  try {
+    var saved = localStorage.getItem('pinha-theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+  } catch (e) {}
+  themeBtn.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    var sysDark = !window.matchMedia('(prefers-color-scheme: light)').matches;
+    var next = (cur === 'dark' || (!cur && sysDark)) ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('pinha-theme', next); } catch (e) {}
   });
 
-  /* 3. Interactive Perimeter Simulator */
-  var scenarios={
-    ok:{
-      nodes:[
-        {state:'state-pass',pill:'AUTENTICADO',desc:'Token OIDC federado ao diretório da empresa + papéis validados.'},
-        {state:'state-pass',pill:'LIMPO',desc:'PII removido antes da indexação; apenas vetores limpos no banco.'},
-        {state:'state-pass',pill:'AUTORIZADO',desc:'Papel do usuário possui acesso explícito à coleção consultada.'},
-        {state:'state-pass',pill:'LOOPBACK',desc:'Modelo responde na GPU local da instituição; zero rede externa.'},
-        {state:'state-pass',pill:'CARIMBADO',desc:'Inspeção final aprovada + carimbo egress-stamp + hash de auditoria.'}
+  /* Copy email */
+  var copyBtn = document.getElementById('copy-email');
+  var feedback = document.getElementById('copy-feedback');
+  var feedbackTimer = null;
+  function showCopied(){
+    feedback.classList.add('show');
+    if (feedbackTimer) clearTimeout(feedbackTimer);
+    feedbackTimer = setTimeout(function(){ feedback.classList.remove('show'); }, 2200);
+  }
+  copyBtn.addEventListener('click', function(){
+    var email = 'contato@pinha.dev';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(showCopied).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+    function fallbackCopy(){
+      var ta = document.createElement('textarea');
+      ta.value = email;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* Interactive architecture flow (illustrative) */
+  var scenarios = {
+    ok: {
+      nodes: [
+        {cls:'pass', pill:'OK', desc:'Autenticação OIDC/Keycloak federada ao diretório corporativo (LDAP).'},
+        {cls:'pass', pill:'LIMPO', desc:'Remoção de PII (Presidio) antes da indexação; falhas vão para quarentena.'},
+        {cls:'pass', pill:'PERMITIDO', desc:'Busca híbrida (vetor + BM25) restrita às coleções do papel do usuário.'},
+        {cls:'pass', pill:'ROTEADO', desc:'Roteamento por política e allowlist entre modelos configurados pela operação.'},
+        {cls:'pass', pill:'CARIMBADO', desc:'Validação de egress-stamp no portal e registro de metadados em hash chain.'}
       ],
-      label:'CENÁRIO 1 · FLUXO AUTORIZADO DE PONTA A PONTA (E3–E9)',
-      title:'✅ 200 OK — Resposta entregue com ancoragem documental e carimbo de fronteira',
-      body:'O colaborador autenticado pelo SSO consulta documentos do seu próprio setor em português. O modelo gera a resposta na GPU local, o portão de saída valida o carimbo obrigatório e a auditoria grava apenas os metadados verificáveis.',
-      audit:{status:'200 OK',statusCls:'val-ok',stamp:'valid (sha256:9f8a…3c1b)',stampCls:'val-ok',net:'0 bytes (loopback only)',admin:'false (metadados apenas)',chain:'INTEGRITY_VERIFIED',chainCls:'val-ok'}
+      label: 'EXEMPLO ILUSTRATIVO · CENÁRIO 1',
+      title: '200 OK — Resposta entregue com ancoragem documental e carimbo de saída',
+      body: 'O usuário autenticado consulta apenas coleções permitidas ao seu papel. O portal valida o carimbo de saída (<code>egress-stamp</code>) antes de exibir a resposta e grava apenas os metadados do evento na trilha de auditoria.'
     },
-    rbac:{
-      nodes:[
-        {state:'state-pass',pill:'AUTENTICADO',desc:'Usuário logado legitimamente via SSO corporativo.'},
-        {state:'state-pass',pill:'LIMPO',desc:'Coleção documental já indexada e sanitizada.'},
-        {state:'state-block',pill:'403 NEGADO',desc:'Usuário NÃO possui o papel exigido para acessar esta coleção.'},
-        {state:'state-idle',pill:'NÃO CHAMADO',desc:'O modelo sequer é invocado; o documento nunca entra no prompt.'},
-        {state:'state-pass',pill:'AUDITADO',desc:'Tentativa de acesso negado registrada na trilha imutável.'}
+    rbac: {
+      nodes: [
+        {cls:'pass', pill:'OK', desc:'Usuário autenticado normalmente via SSO corporativo.'},
+        {cls:'pass', pill:'LIMPO', desc:'Coleção já indexada e sanitizada na ingestão.'},
+        {cls:'block', pill:'403 NEGADO', desc:'Papel do usuário não possui permissão sobre esta coleção.'},
+        {cls:'idle', pill:'NÃO CHAMADO', desc:'A geração nem é acionada; o trecho não entra no prompt.'},
+        {cls:'pass', pill:'REGISTRADO', desc:'Evento de acesso negado gravado na trilha de auditoria.'}
       ],
-      label:'CENÁRIO 2 · BLOQUEIO DE VAZAMENTO CRUZADO ENTRE SETORES (E4 + E5)',
-      title:'🛑 403 Forbidden — Acesso negado antes de tocar na janela do modelo',
-      body:'Mesmo autenticado na empresa, o colaborador tentou consultar documentos de outra diretoria sem o papel correspondente. O RAG Owner-Scoped bloqueia a leitura na origem com HTTP 403 — garantindo que o modelo nunca veja trechos não autorizados.',
-      audit:{status:'403 FORBIDDEN',statusCls:'val-danger',stamp:'n/a (blocked at E5)',stampCls:'val-warn',net:'0 bytes',admin:'false (metadados apenas)',chain:'ACCESS_DENIED_LOGGED',chainCls:'val-ok'}
+      label: 'EXEMPLO ILUSTRATIVO · CENÁRIO 2',
+      title: '403 Forbidden — Acesso bloqueado na recuperação antes de tocar no modelo',
+      body: 'Mesmo com sessão válida, o usuário tentou consultar uma coleção fora do seu papel. A autorização ocorre no RAG antes de montar o contexto, devolvendo <code>403</code>.'
     },
-    pii:{
-      nodes:[
-        {state:'state-pass',pill:'AUTENTICADO',desc:'Upload/consulta iniciada por usuário autorizado.'},
-        {state:'state-warn',pill:'QUARENTENA / REDIGIDO',desc:'CPF/RG/segredo detectado: removido antes do vetor ou retido em quarentena.'},
-        {state:'state-pass',pill:'ISOLADO',desc:'Índice vetorial recebe apenas o conteúdo já limpo.'},
-        {state:'state-pass',pill:'LOOPBACK',desc:'Inferência processada localmente sem exposição de PII.'},
-        {state:'state-warn',pill:'SANITIZADO',desc:'Portão de saída redige qualquer dado sensível residual antes da tela.'}
+    pii: {
+      nodes: [
+        {cls:'pass', pill:'OK', desc:'Upload iniciado por usuário autenticado.'},
+        {cls:'warn', pill:'SANITIZADO', desc:'PII detectado (ex.: CPF/dados pessoais): removido antes do índice ou retido em quarentena.'},
+        {cls:'pass', pill:'INDEXADO', desc:'Apenas trechos limpos seguem para a base vetorial.'},
+        {cls:'pass', pill:'ROTEADO', desc:'Inferência acionada sem exposição dos dados removidos.'},
+        {cls:'warn', pill:'INSPECIONADO', desc:'Saída inspecionada antes de ser entregue pelo portal.'}
       ],
-      label:'CENÁRIO 3 · HIGIENIZAÇÃO PRÉ-VETOR E REDAÇÃO DE SAÍDA (E5 + E7)',
-      title:'🛡️ Dado sensível neutralizado antes do vetor e inspecionado na saída',
-      body:'Quando um documento contém CPFs, chaves ou dados pessoais, o pipeline remove os dados sensíveis antes da vetorização. Arquivos que falham a revisão vão para quarentena criptografada, e o portão de saída (E7) redige qualquer padrão sensível no turno do assistente.',
-      audit:{status:'200 OK (REDACTED)',statusCls:'val-warn',stamp:'valid + pii_redacted:true',stampCls:'val-ok',net:'0 bytes (loopback only)',admin:'false (metadados apenas)',chain:'QUARANTINE_EVENT_LOGGED',chainCls:'val-ok'}
+      label: 'EXEMPLO ILUSTRATIVO · CENÁRIO 3',
+      title: 'Higienização pré-vetor — Dado pessoal tratado antes de virar busca',
+      body: 'O pipeline de ingestão remove dados pessoais antes da vetorização. Documentos que falham na validação vão para quarentena, e a saída passa por inspeção adicional no portal.'
     },
-    halt:{
-      nodes:[
-        {state:'state-pass',pill:'AUTENTICADO',desc:'Sessão OIDC válida.'},
-        {state:'state-pass',pill:'LIMPO',desc:'Índice governado consultado normalmente.'},
-        {state:'state-pass',pill:'AUTORIZADO',desc:'Permissão de coleção verificada.'},
-        {state:'state-pass',pill:'GERADO',desc:'Modelo conclui a geração da resposta interna.'},
-        {state:'state-block',pill:'503 STOP CHAIN',desc:'Ausência de carimbo egress-stamp detectada! Saída travada fechada.'}
+    halt: {
+      nodes: [
+        {cls:'pass', pill:'OK', desc:'Sessão OIDC válida.'},
+        {cls:'pass', pill:'LIMPO', desc:'Índice consultado normalmente.'},
+        {cls:'pass', pill:'PERMITIDO', desc:'Permissão de coleção validada.'},
+        {cls:'pass', pill:'GERADO', desc:'Resposta gerada pelo modelo configurado.'},
+        {cls:'block', pill:'503 RECUSADO', desc:'Carimbo egress-stamp ausente; portal recusa a entrega.'}
       ],
-      label:'CENÁRIO 4 · PROVA DE FALHA FECHADA / STOP CHAIN (E7 + E8)',
-      title:'🚨 503 Service Unavailable — O filtro falhou, então o portal travou fechado',
-      body:'Simulamos uma falha ou tentativa de contorno no serviço de inspeção de saída. Em sistemas comuns (fail-open), a resposta passaria sem filtro. Na Pinha, o outlet exige o carimbo criptográfico egress-stamp: se estiver ausente, o portal bloqueia a entrega com HTTP 503.',
-      audit:{status:'503 FAIL-CLOSED',statusCls:'val-danger',stamp:'MISSING_EGRESS_STAMP',stampCls:'val-danger',net:'0 bytes (halted)',admin:'false (metadados apenas)',chain:'STOP_CHAIN_TRIGGERED',chainCls:'val-warn'}
+      label: 'EXEMPLO ILUSTRATIVO · CENÁRIO 4',
+      title: '503 Service Unavailable — Sem carimbo de saída, o portal recusa a entrega',
+      body: 'Quando o serviço de inspeção falha ou a resposta chega sem o carimbo <code>egress-stamp</code>, o portal recusa a entrega com <code>503</code> em vez de liberar o texto sem verificação.'
     }
   };
 
-  var simTabs=document.querySelectorAll('.sim-tab');
-  var simNodeEls=document.querySelectorAll('#sim-nodes .sim-node');
-  simTabs.forEach(function(tab){
-    tab.addEventListener('click',function(){
-      var key=tab.getAttribute('data-scenario');
-      var data=scenarios[key];
-      if(!data)return;
-      simTabs.forEach(function(t){t.classList.remove('active');t.setAttribute('aria-selected','false')});
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected','true');
-
-      simNodeEls.forEach(function(nodeEl,idx){
-        var nd=data.nodes[idx];
-        nodeEl.className='sim-node '+nd.state;
-        nodeEl.querySelector('[data-pill]').textContent=nd.pill;
-        nodeEl.querySelector('[data-desc]').textContent=nd.desc;
+  var tabs = document.querySelectorAll('.flow-tab');
+  var nodeEls = document.querySelectorAll('#pipeline .node');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var key = tab.getAttribute('data-scenario');
+      var sc = scenarios[key];
+      if (!sc) return;
+      tabs.forEach(function(t){
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
       });
-
-      document.getElementById('sim-v-label').textContent=data.label;
-      document.getElementById('sim-v-title').textContent=data.title;
-      document.getElementById('sim-v-body').textContent=data.body;
-
-      var stEl=document.getElementById('sim-a-status');
-      stEl.textContent=data.audit.status;
-      stEl.className=data.audit.statusCls;
-
-      var spEl=document.getElementById('sim-a-stamp');
-      spEl.textContent=data.audit.stamp;
-      spEl.className=data.audit.stampCls;
-
-      document.getElementById('sim-a-net').textContent=data.audit.net;
-      document.getElementById('sim-a-admin').textContent=data.audit.admin;
-
-      var chEl=document.getElementById('sim-a-chain');
-      chEl.textContent=data.audit.chain;
-      chEl.className=data.audit.chainCls;
-    });
-  });
-
-  /* 4. Filter E1-E11 Matrix */
-  var filterBtns=document.querySelectorAll('.filter-btn');
-  var eCards=document.querySelectorAll('#e-grid .e-card');
-  filterBtns.forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var f=btn.getAttribute('data-filter');
-      filterBtns.forEach(function(b){b.classList.remove('active')});
-      btn.classList.add('active');
-      eCards.forEach(function(card){
-        if(f==='all'||card.getAttribute('data-cat')===f){
-          card.style.display='flex';
-        }else{
-          card.style.display='none';
-        }
-      });
-    });
-  });
-
-  /* 5. Stakeholder Role Tabs */
-  var roles={
-    cto:{
-      kicker:'VISÃO DO CTO / ENGENHARIA',
-      title:'Sistemas determinísticos em torno de modelos probabilísticos — sem caixa-preta.',
-      body:'Você não recebe um SaaS fechado nem uma gambiarra de scripts. A plataforma separa claramente o Plano de Contexto (RAG híbrido owner-scoped), o Roteador de Inferência (circuit breaker, retry, teto de gastos) e o Plano de Execução (vLLM sob Slurm em jaulas FreeBSD VNET isoladas), integrados ao Open WebUI e ao seu diretório LDAP/OIDC.',
-      quote:'“Quando um modelo novo sai, você troca o peso no Slurm em minutos — mas a identidade, o isolamento de rede, a limpeza pré-vetor e a barreira fail-closed permanecem intactos.”',
-      proofs:'• <strong>E4:</strong> Federação OIDC/Keycloak + LDAP sem senhas paralelas.<br>• <strong>E5:</strong> RAG híbrido owner-scoped com vetores no mesmo backup do banco.<br>• <strong>E6:</strong> Roteador com fallback e inferência local em loopback.<br>• <strong>E10 & E11:</strong> 722 testes automatizados + deploy 1-comando fail-closed e runbooks de handover.'
-    },
-    ciso:{
-      kicker:'VISÃO DO CISO / DPO / JURÍDICO',
-      title:'Desenhado para desconfiança zero: na menor anomalia, o sistema trava fechado.',
-      body:'Políticas de uso não impedem vazamento acidental. Aqui, cada barreira é física e lógica: dados pessoais são expurgados antes do índice vetorial, usuários sem papel tomam HTTP 403 na origem, respostas sem carimbo de inspeção tomam HTTP 503 e nem o administrador do sistema consegue ler o conteúdo das conversas.',
-      quote:'“Não pedimos para o comitê de segurança confiar na nossa palavra: cada controle de fronteira e revogação de acesso foi gravado em vídeo contra o ambiente real de produção.”',
-      proofs:'• <strong>E1:</strong> Dossiê de governança e matriz de responsabilidades.<br>• <strong>E7 & E8:</strong> Portão de saída não contornável + Stop Chain 503 (<code>egress-stamp.mp4</code>).<br>• <strong>E9:</strong> Auditoria de metadados com cadeia de hashes verificável (<code>audit-integrity.mp4</code>).'
-    },
-    cfo:{
-      kicker:'VISÃO DO CFO / FINANCEIRO',
-      title:'Troque um cheque em branco recorrente em dólar por um ativo tecnológico próprio.',
-      body:'Licenças por assento e chamadas irrestritas a APIs públicas crescem em dólar a cada mensagem enviada e não constroem patrimônio. Com a Pinha, a inferência roda na capacidade contratada sob controle da empresa, com telemetria exata de custo por milhão de tokens e teto diário rígido no roteador.',
-      quote:'“Você sabe exatamente quanto custa cada operação, elimina o risco financeiro de vazamento de dados críticos e transforma o investimento em infraestrutura própria chave-na-mão.”',
-      proofs:'• <strong>E2 & E6:</strong> Soberania de inferência local sem cobrança variável surpresa.<br>• <strong>E10:</strong> Baseline de desempenho e capacidade medida (<code>throughput.tsv</code>).<br>• <strong>E11:</strong> Handover completo sem dependência eterna de licença proprietária.'
-    },
-    ceo:{
-      kicker:'VISÃO DO CEO / DIRETORIA',
-      title:'Velocidade estratégica na adoção de IA sem colocar a reputação da empresa em risco.',
-      body:'Sua equipe passa a conversar com o acervo técnico, jurídico e operacional da própria instituição em português, acelerando decisões e preservando a memória da empresa — com o respaldo de uma arquitetura que já passou pelo crivo de aceite em produção real.',
-      quote:'“Você destrava o uso de IA generativa sobre os documentos mais valiosos da organização com segurança jurídica, soberania técnica e autonomia operacional.”',
-      proofs:'• <strong>E3:</strong> Portal corporativo único e homologado em produção.<br>• <strong>E1–E11:</strong> Todos os 11 entregáveis aceitos pelo cliente em 2026-09-17 com provas anexadas.'
-    }
-  };
-
-  var roleTabs=document.querySelectorAll('.role-tab');
-  roleTabs.forEach(function(tab){
-    tab.addEventListener('click',function(){
-      var key=tab.getAttribute('data-role');
-      var d=roles[key];
-      if(!d)return;
-      roleTabs.forEach(function(t){t.classList.remove('active');t.setAttribute('aria-selected','false')});
       tab.classList.add('active');
-      tab.setAttribute('aria-selected','true');
-      document.getElementById('rp-kicker').textContent=d.kicker;
-      document.getElementById('rp-title').textContent=d.title;
-      document.getElementById('rp-body').textContent=d.body;
-      document.getElementById('rp-quote').textContent=d.quote;
-      document.getElementById('rp-proofs').innerHTML=d.proofs;
+      tab.setAttribute('aria-selected', 'true');
+
+      nodeEls.forEach(function(el, i){
+        var nd = sc.nodes[i];
+        el.className = 'node ' + nd.cls;
+        el.querySelector('[data-pill]').textContent = nd.pill;
+        el.querySelector('[data-desc]').textContent = nd.desc;
+      });
+      document.getElementById('fd-label').textContent = sc.label;
+      document.getElementById('fd-title').textContent = sc.title;
+      document.getElementById('fd-body').innerHTML = sc.body;
     });
   });
 })();
 </script>
-
 </body>
 </html>
