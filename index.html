@@ -367,23 +367,24 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
       </svg>
       <span class="nav-wordmark">Pinha</span>
     </a>
-    <span class="nav-tag">Ping Hai · sistemas privados de IA</span>
+    <span class="nav-tag" data-i18n="nav.tag">Ping Hai · sistemas privados de IA</span>
   </div>
   <div class="nav-links">
-    <a href="#arquitetura">Arquitetura</a>
-    <a href="#decisoes">Decisões</a>
-    <a href="#leitura">Leitura técnica</a>
-    <button class="icon-btn" id="theme" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+    <a href="#arquitetura" data-i18n="nav.arch">Arquitetura</a>
+    <a href="#decisoes" data-i18n="nav.dec">Decisões</a>
+    <a href="#leitura" data-i18n="nav.read">Leitura técnica</a>
+    <button class="icon-btn" id="lang-btn" type="button" aria-label="Switch language to English" title="English" style="font-family:var(--mono);font-size:11.5px;font-weight:600">EN</button>
+    <button class="icon-btn" id="theme" type="button" data-i18n-attr="aria-label:theme.aria;title:theme.title" aria-label="Alternar tema claro/escuro" title="Alternar tema">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
         <path d="M12 3v18"/>
         <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" opacity=".25"/>
       </svg>
     </button>
-    <button class="icon-btn" id="present-btn" type="button" aria-label="Modo apresentação" title="Modo apresentação (tecla P)">
+    <button class="icon-btn" id="present-btn" type="button" data-i18n-attr="aria-label:pres.aria;title:pres.title" aria-label="Modo apresentação" title="Modo apresentação (tecla P)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
     </button>
-    <a href="#contato" class="nav-cta">Contato</a>
+    <a href="#contato" class="nav-cta" data-i18n="nav.contact">Contato</a>
   </div>
 </nav>
 
@@ -399,33 +400,33 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
         <span>Pinha · Ping Hai</span>
       </div>
 
-      <h1>Fronteira determinística<br>ao redor de modelos <em>probabilísticos</em>.</h1>
+      <h1 data-i18n="hero.h1">Fronteira determinística<br>ao redor de modelos <em>probabilísticos</em>.</h1>
 
-      <p class="lead" style="margin-top:1.25rem">
+      <p class="lead" style="margin-top:1.25rem" data-i18n="hero.p1">
         Pinha é uma plataforma privada de IA para consulta a documentos internos.
         A premissa de engenharia é direta: privacidade não se garante em instrução de prompt —
         ela precisa morar na arquitetura ao redor do modelo.
       </p>
 
-      <p class="lead" style="margin-top:.8rem">
+      <p class="lead" style="margin-top:.8rem" data-i18n="hero.p2">
         Dados pessoais são removidos antes da indexação, o acesso documental é verificado por papel
         antes da geração (<code>403</code>) e, quando o carimbo de saída está ausente, o portal
         recusa a entrega (<code>503</code>).
       </p>
 
       <div class="hero-actions">
-        <a href="#arquitetura" class="btn btn-primary">Explorar o fluxo →</a>
-        <a href="https://patrickcmserrano.github.io/blog/2026-10-22-ai-factory-privacidade-por-arquitetura/" target="_blank" rel="noopener" class="btn btn-ghost">Ler artigo técnico</a>
+        <a href="#arquitetura" class="btn btn-primary" data-i18n="hero.cta1">Explorar o fluxo →</a>
+        <a href="https://patrickcmserrano.github.io/blog/2026-10-22-ai-factory-privacidade-por-arquitetura/" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="hero.cta2">Ler artigo técnico</a>
       </div>
     </div>
 
-    <div class="pine-card" aria-label="Invariantes principais da arquitetura Pinha">
+    <div class="pine-card" data-i18n-attr="aria-label:pine.aria" aria-label="Invariantes principais da arquitetura Pinha">
       <div class="pine-header">
-        <span>PERÍMETRO · PINHA</span>
+        <span data-i18n="pine.title">PERÍMETRO · PINHA</span>
         <span class="pine-status">● FAIL-CLOSED</span>
       </div>
       <div class="pine-svg-wrap">
-        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração geométrica das camadas da Pinha">
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" data-i18n-attr="aria-label:svg.aria" aria-label="Ilustração geométrica das camadas da Pinha">
           <defs>
             <radialGradient id="seedGlow" cx="50%" cy="52%" r="48%">
               <stop offset="0%" stop-color="#E5AB6E" stop-opacity="0.34"/>
@@ -451,20 +452,20 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
       </div>
       <div class="pine-metrics">
         <div class="pine-metric">
-          <div class="k">Sem papel na coleção</div>
+          <div class="k" data-i18n="pine.k1">Sem papel na coleção</div>
           <div class="v" style="color:var(--danger)">HTTP 403</div>
         </div>
         <div class="pine-metric">
-          <div class="k">Sem carimbo no portal</div>
+          <div class="k" data-i18n="pine.k2">Sem carimbo no portal</div>
           <div class="v" style="color:var(--warn)">HTTP 503</div>
         </div>
         <div class="pine-metric">
-          <div class="k">Trilha de auditoria</div>
+          <div class="k" data-i18n="pine.k3">Trilha de auditoria</div>
           <div class="v" style="color:var(--ok)">Hash chain</div>
         </div>
         <div class="pine-metric">
-          <div class="k">Suíte na aceitação (09/2026)</div>
-          <div class="v">722 testes</div>
+          <div class="k" data-i18n="pine.k4">Suíte na aceitação (09/2026)</div>
+          <div class="v" data-i18n="pine.v4">722 testes</div>
         </div>
       </div>
     </div>
@@ -475,9 +476,9 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
 <!-- ARQUITETURA / FLUXO INTERATIVO -->
 <section id="arquitetura" class="full-bg">
 <div class="wrap">
-  <div class="section-label">Arquitetura de fronteira</div>
-  <h2>Cinco pontos de controle no caminho da requisição.</h2>
-  <p class="lead" style="margin-top:.75rem">
+  <div class="section-label" data-i18n="arch.label">Arquitetura de fronteira</div>
+  <h2 data-i18n="arch.h2">Cinco pontos de controle no caminho da requisição.</h2>
+  <p class="lead" style="margin-top:.75rem" data-i18n="arch.lead">
     Em vez de confiar apenas na instrução do modelo, cada etapa valida uma regra objetiva antes
     de passar o dado adiante.
   </p>
@@ -485,49 +486,49 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
   <div class="flow-box">
     <div class="flow-top">
       <div>
-        <div class="flow-eyebrow">Diagrama interativo · Exemplo ilustrativo</div>
-        <div class="flow-note">Selecione um cenário para inspecionar como cada etapa reage (fluxo ilustrativo, sem dados reais).</div>
+        <div class="flow-eyebrow" data-i18n="flow.eyebrow">Diagrama interativo · Exemplo ilustrativo</div>
+        <div class="flow-note" data-i18n="flow.note">Selecione um cenário para inspecionar como cada etapa reage (fluxo ilustrativo, sem dados reais).</div>
       </div>
-      <div class="flow-tabs" role="tablist" aria-label="Cenários do fluxo">
+      <div class="flow-tabs" role="tablist" data-i18n-attr="aria-label:tabs.aria" aria-label="Cenários do fluxo">
         <button type="button" class="flow-tab active" data-scenario="ok" role="tab" aria-selected="true">
-          <span>Autorizado</span><span class="flow-code">200</span>
+          <span data-i18n="tab.ok">Autorizado</span><span class="flow-code">200</span>
         </button>
         <button type="button" class="flow-tab" data-scenario="rbac" role="tab" aria-selected="false">
-          <span>Sem papel</span><span class="flow-code">403</span>
+          <span data-i18n="tab.rbac">Sem papel</span><span class="flow-code">403</span>
         </button>
         <button type="button" class="flow-tab" data-scenario="pii" role="tab" aria-selected="false">
-          <span>PII na entrada</span><span class="flow-code">Sanitizado</span>
+          <span data-i18n="tab.pii">PII na entrada</span><span class="flow-code" data-i18n="tab.pii.code">Sanitizado</span>
         </button>
         <button type="button" class="flow-tab" data-scenario="halt" role="tab" aria-selected="false">
-          <span>Falha no filtro</span><span class="flow-code">503</span>
+          <span data-i18n="tab.halt">Falha no filtro</span><span class="flow-code">503</span>
         </button>
       </div>
     </div>
 
     <div class="pipeline" id="pipeline">
       <div class="node pass" data-step="0">
-        <div class="node-top"><span class="node-step">01 · IDENTIDADE</span><span class="node-pill" data-pill>OK</span></div>
-        <div class="node-name">SSO &amp; Papéis</div>
+        <div class="node-top"><span class="node-step" data-i18n="n1.step">01 · IDENTIDADE</span><span class="node-pill" data-pill>OK</span></div>
+        <div class="node-name" data-i18n="n1.name">SSO &amp; Papéis</div>
         <div class="node-desc" data-desc>Autenticação OIDC/Keycloak federada ao diretório corporativo (LDAP).</div>
       </div>
       <div class="node pass" data-step="1">
-        <div class="node-top"><span class="node-step">02 · INGESTÃO</span><span class="node-pill" data-pill>LIMPO</span></div>
-        <div class="node-name">Limpeza pré-vetor</div>
+        <div class="node-top"><span class="node-step" data-i18n="n2.step">02 · INGESTÃO</span><span class="node-pill" data-pill>LIMPO</span></div>
+        <div class="node-name" data-i18n="n2.name">Limpeza pré-vetor</div>
         <div class="node-desc" data-desc>Remoção de PII (Presidio) antes da indexação; falhas vão para quarentena.</div>
       </div>
       <div class="node pass" data-step="2">
-        <div class="node-top"><span class="node-step">03 · RECUPERAÇÃO</span><span class="node-pill" data-pill>PERMITIDO</span></div>
-        <div class="node-name">RAG por papel</div>
+        <div class="node-top"><span class="node-step" data-i18n="n3.step">03 · RECUPERAÇÃO</span><span class="node-pill" data-pill>PERMITIDO</span></div>
+        <div class="node-name" data-i18n="n3.name">RAG por papel</div>
         <div class="node-desc" data-desc>Busca híbrida (vetor + BM25) restrita às coleções do papel do usuário.</div>
       </div>
       <div class="node pass" data-step="3">
-        <div class="node-top"><span class="node-step">04 · INFERÊNCIA</span><span class="node-pill" data-pill>ROTEADO</span></div>
-        <div class="node-name">Roteador de modelos</div>
+        <div class="node-top"><span class="node-step" data-i18n="n4.step">04 · INFERÊNCIA</span><span class="node-pill" data-pill>ROTEADO</span></div>
+        <div class="node-name" data-i18n="n4.name">Roteador de modelos</div>
         <div class="node-desc" data-desc>Roteamento por política e allowlist entre modelos configurados pela operação.</div>
       </div>
       <div class="node pass" data-step="4">
-        <div class="node-top"><span class="node-step">05 · PORTAL</span><span class="node-pill" data-pill>CARIMBADO</span></div>
-        <div class="node-name">Saída &amp; Auditoria</div>
+        <div class="node-top"><span class="node-step" data-i18n="n5.step">05 · PORTAL</span><span class="node-pill" data-pill>CARIMBADO</span></div>
+        <div class="node-name" data-i18n="n5.name">Saída &amp; Auditoria</div>
         <div class="node-desc" data-desc>Validação de egress-stamp no portal e registro de metadados em hash chain.</div>
       </div>
     </div>
@@ -546,9 +547,9 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
 <!-- DECISÕES DE ENGENHARIA -->
 <section id="decisoes">
 <div class="wrap">
-  <div class="section-label">Decisões de engenharia</div>
-  <h2>O que foi projetado para não depender de boa vontade.</h2>
-  <p class="lead" style="margin-top:.75rem">
+  <div class="section-label" data-i18n="dec.label">Decisões de engenharia</div>
+  <h2 data-i18n="dec.h2">O que foi projetado para não depender de boa vontade.</h2>
+  <p class="lead" style="margin-top:.75rem" data-i18n="dec.lead">
     Quatro escolhas centrais que guiaram a construção da plataforma.
   </p>
 
@@ -558,10 +559,10 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
         <span class="card-icon" aria-hidden="true">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
         </span>
-        <span class="card-tag">Ingestão</span>
+        <span class="card-tag" data-i18n="c1.tag">Ingestão</span>
       </div>
-      <h3>Higienização antes do índice vetorial</h3>
-      <p>Dados pessoais são detectados e removidos antes de o documento virar vetor de busca. Arquivos que falham nessa etapa são isolados em quarentena em vez de entrar no índice.</p>
+      <h3 data-i18n="c1.h">Higienização antes do índice vetorial</h3>
+      <p data-i18n="c1.p">Dados pessoais são detectados e removidos antes de o documento virar vetor de busca. Arquivos que falham nessa etapa são isolados em quarentena em vez de entrar no índice.</p>
     </article>
 
     <article class="card">
@@ -571,8 +572,8 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
         </span>
         <span class="card-tag">HTTP 403</span>
       </div>
-      <h3>Autorização na consulta, não no prompt</h3>
-      <p>A permissão por papel é verificada na camada de recuperação (RAG <em>owner-scoped</em>). Sem o papel daquela coleção, a requisição recebe <code>403</code> e o trecho nem chega à janela do modelo.</p>
+      <h3 data-i18n="c2.h">Autorização na consulta, não no prompt</h3>
+      <p data-i18n="c2.p">A permissão por papel é verificada na camada de recuperação (RAG <em>owner-scoped</em>). Sem o papel daquela coleção, a requisição recebe <code>403</code> e o trecho nem chega à janela do modelo.</p>
     </article>
 
     <article class="card">
@@ -582,8 +583,8 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
         </span>
         <span class="card-tag">HTTP 503</span>
       </div>
-      <h3>Falha fechada na saída do portal</h3>
-      <p>Na saída do portal, a resposta precisa carregar o carimbo de inspeção (<code>egress-stamp</code>). Se o filtro falhar ou o carimbo estiver ausente, o portal recusa a entrega com <code>503</code>.</p>
+      <h3 data-i18n="c3.h">Falha fechada na saída do portal</h3>
+      <p data-i18n="c3.p">Na saída do portal, a resposta precisa carregar o carimbo de inspeção (<code>egress-stamp</code>). Se o filtro falhar ou o carimbo estiver ausente, o portal recusa a entrega com <code>503</code>.</p>
     </article>
 
     <article class="card">
@@ -591,17 +592,17 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
         <span class="card-icon" aria-hidden="true">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         </span>
-        <span class="card-tag">Auditoria</span>
+        <span class="card-tag" data-i18n="c4.tag">Auditoria</span>
       </div>
-      <h3>Rastreabilidade sem expor o chat</h3>
-      <p>A trilha de auditoria registra metadados de operação em formato <em>append-only</em> com cadeia de hashes verificável, sem entregar o texto das conversas ao administrador.</p>
+      <h3 data-i18n="c4.h">Rastreabilidade sem expor o chat</h3>
+      <p data-i18n="c4.p">A trilha de auditoria registra metadados de operação em formato <em>append-only</em> com cadeia de hashes verificável, sem entregar o texto das conversas ao administrador.</p>
     </article>
   </div>
 
   <div style="margin-top:2.5rem">
-    <div class="section-label">Stack principal</div>
+    <div class="section-label" data-i18n="stack.label">Stack principal</div>
     <div class="stack-list">
-      <span class="stack-chip">Go (roteador)</span>
+      <span class="stack-chip" data-i18n="stack.go">Go (roteador)</span>
       <span class="stack-chip">Python</span>
       <span class="stack-chip">PostgreSQL + pgvector</span>
       <span class="stack-chip">Keycloak / OIDC</span>
@@ -619,9 +620,9 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
 <!-- LEITURA TÉCNICA E CONTATO -->
 <section id="leitura" class="full-bg">
 <div class="wrap">
-  <div class="section-label">Leitura técnica</div>
-  <h2>Documentação aberta de arquitetura.</h2>
-  <p class="lead" style="margin-top:.75rem">
+  <div class="section-label" data-i18n="read.label">Leitura técnica</div>
+  <h2 data-i18n="read.h2">Documentação aberta de arquitetura.</h2>
+  <p class="lead" style="margin-top:.75rem" data-i18n="read.lead">
     As decisões de isolamento, sanitização, roteamento e validação automatizada estão descritas
     nos textos técnicos abaixo.
   </p>
@@ -632,12 +633,12 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
         <span class="card-icon" aria-hidden="true">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         </span>
-        <span class="card-tag">Artigo</span>
+        <span class="card-tag" data-i18n="r1.tag">Artigo</span>
       </div>
-      <h3>Privacidade não é política, é arquitetura</h3>
-      <p>Decisões de sistema operacional, sanitização pré-vetor, roteamento em Go e verificação da fronteira.</p>
+      <h3 data-i18n="r1.h">Privacidade não é política, é arquitetura</h3>
+      <p data-i18n="r1.p">Decisões de sistema operacional, sanitização pré-vetor, roteamento em Go e verificação da fronteira.</p>
       <div class="card-foot">
-        <a href="https://patrickcmserrano.github.io/blog/2026-10-22-ai-factory-privacidade-por-arquitetura/" target="_blank" rel="noopener">Ler artigo completo →</a>
+        <a href="https://patrickcmserrano.github.io/blog/2026-10-22-ai-factory-privacidade-por-arquitetura/" target="_blank" rel="noopener" data-i18n="r1.link">Ler artigo completo →</a>
       </div>
     </article>
 
@@ -646,12 +647,12 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
         <span class="card-icon" aria-hidden="true">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
         </span>
-        <span class="card-tag">Arquitetura</span>
+        <span class="card-tag" data-i18n="r2.tag">Arquitetura</span>
       </div>
-      <h3>Ficha técnica da Pinha (Ping Hai)</h3>
-      <p>Topologia dos componentes, separação entre plano de contexto, roteamento e execução de modelos.</p>
+      <h3 data-i18n="r2.h">Ficha técnica da Pinha (Ping Hai)</h3>
+      <p data-i18n="r2.p">Topologia dos componentes, separação entre plano de contexto, roteamento e execução de modelos.</p>
       <div class="card-foot">
-        <a href="https://patrickcmserrano.github.io/trabalho/ai-factory/" target="_blank" rel="noopener">Ver ficha técnica →</a>
+        <a href="https://patrickcmserrano.github.io/trabalho/ai-factory/" target="_blank" rel="noopener" data-i18n="r2.link">Ver ficha técnica →</a>
       </div>
     </article>
   </div>
@@ -663,17 +664,17 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
 <section id="contato">
 <div class="wrap">
   <div>
-    <div class="section-label">Contato</div>
-    <h2>Quer conversar sobre a arquitetura ou sobre um projeto?</h2>
-    <p class="lead" style="margin-top:.65rem">
+    <div class="section-label" data-i18n="ct.label">Contato</div>
+    <h2 data-i18n="ct.h2">Quer conversar sobre a arquitetura ou sobre um projeto?</h2>
+    <p class="lead" style="margin-top:.65rem" data-i18n="ct.lead">
       Se você está avaliando meu trabalho em engenharia de IA ou quer trocar ideia sobre sistemas privados com LLM, é só chamar.
     </p>
     <div class="contact-row">
       <a href="mailto:patrickcmserrano@gmail.com" class="btn btn-primary">patrickcmserrano@gmail.com →</a>
-      <button type="button" class="btn btn-ghost" id="copy-email">Copiar e-mail</button>
+      <button type="button" class="btn btn-ghost" id="copy-email" data-i18n="ct.copy">Copiar e-mail</button>
       <a href="https://www.linkedin.com/in/patrickcmserrano/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
-      <a href="https://patrickcmserrano.github.io/" target="_blank" rel="noopener" class="btn btn-ghost">Portfólio</a>
-      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite">E-mail copiado.</span>
+      <a href="https://patrickcmserrano.github.io/" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="ct.port">Portfólio</a>
+      <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite" data-i18n="ct.copied">E-mail copiado.</span>
     </div>
   </div>
 </div>
@@ -683,23 +684,23 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
 
 <footer>
 <div class="wrap foot-grid">
-  <span><strong>Pinha</strong> · por <strong>Ping Hai</strong></span>
+  <span data-i18n="foot.by"><strong>Pinha</strong> · por <strong>Ping Hai</strong></span>
   <div class="foot-links">
-    <a href="#arquitetura">Arquitetura</a>
-    <a href="#decisoes">Decisões</a>
+    <a href="#arquitetura" data-i18n="nav.arch">Arquitetura</a>
+    <a href="#decisoes" data-i18n="nav.dec">Decisões</a>
     <a href="https://patrickcmserrano.github.io/" target="_blank" rel="noopener">Patrick Serrano</a>
-    <a href="#top">↑ Topo</a>
+    <a href="#top" data-i18n="foot.top">↑ Topo</a>
   </div>
 </div>
 </footer>
 
-<div class="present-hud" id="present-hud" role="toolbar" aria-label="Controles da apresentação">
-  <button type="button" id="ph-prev" aria-label="Slide anterior">←</button>
+<div class="present-hud" id="present-hud" role="toolbar" data-i18n-attr="aria-label:hud.aria" aria-label="Controles da apresentação">
+  <button type="button" id="ph-prev" data-i18n-attr="aria-label:hud.prev" aria-label="Slide anterior">←</button>
   <span class="dots" id="ph-dots" aria-hidden="true"></span>
   <span id="ph-count" aria-live="polite">1 / 1</span>
-  <button type="button" id="ph-next" aria-label="Próximo slide">→</button>
-  <button type="button" id="ph-full" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button>
-  <button type="button" id="ph-exit" aria-label="Sair da apresentação" title="Sair (Esc)">Sair</button>
+  <button type="button" id="ph-next" data-i18n-attr="aria-label:hud.next" aria-label="Próximo slide">→</button>
+  <button type="button" id="ph-full" data-i18n-attr="aria-label:hud.full;title:hud.fullt" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button>
+  <button type="button" id="ph-exit" data-i18n="hud.exit.txt" data-i18n-attr="aria-label:hud.exit;title:hud.exitt" aria-label="Sair da apresentação" title="Sair (Esc)">Sair</button>
 </div>
 
 <script>
@@ -883,31 +884,214 @@ body.present .present-hud:hover,body.present .present-hud:focus-within{opacity:1
     }
   };
 
+
+  var scenariosEn = {
+    ok: {
+      nodes: [
+        {cls:'pass', pill:'OK', desc:'OIDC/Keycloak authentication federated to the corporate directory (LDAP).'},
+        {cls:'pass', pill:'CLEAN', desc:'PII removal (Presidio) before indexing; failures go to quarantine.'},
+        {cls:'pass', pill:'ALLOWED', desc:"Hybrid search (vector + BM25) restricted to the collections of the user's role."},
+        {cls:'pass', pill:'ROUTED', desc:'Routing by policy and allowlist among models configured by operations.'},
+        {cls:'pass', pill:'STAMPED', desc:'egress-stamp validation at the portal and metadata logging in a hash chain.'}
+      ],
+      label: 'ILLUSTRATIVE EXAMPLE · SCENARIO 1',
+      title: '200 OK — Response delivered with document grounding and output stamp',
+      body: "The authenticated user queries only the collections allowed for their role. The portal validates the output stamp (<code>egress-stamp</code>) before showing the response and writes only the event metadata to the audit trail."
+    },
+    rbac: {
+      nodes: [
+        {cls:'pass', pill:'OK', desc:'User authenticated normally via corporate SSO.'},
+        {cls:'pass', pill:'CLEAN', desc:'Collection already indexed and sanitized at ingestion.'},
+        {cls:'block', pill:'403 DENIED', desc:"The user's role has no permission on this collection."},
+        {cls:'idle', pill:'NOT CALLED', desc:'Generation is not even triggered; the passage does not enter the prompt.'},
+        {cls:'pass', pill:'LOGGED', desc:'Access-denied event written to the audit trail.'}
+      ],
+      label: 'ILLUSTRATIVE EXAMPLE · SCENARIO 2',
+      title: '403 Forbidden — Access blocked at retrieval, before touching the model',
+      body: 'Even with a valid session, the user tried to query a collection outside their role. Authorization happens in the RAG before the context is assembled, returning <code>403</code>.'
+    },
+    pii: {
+      nodes: [
+        {cls:'pass', pill:'OK', desc:'Upload started by an authenticated user.'},
+        {cls:'warn', pill:'SANITIZED', desc:'PII detected (e.g. national ID/personal data): removed before the index or held in quarantine.'},
+        {cls:'pass', pill:'INDEXED', desc:'Only clean passages go on to the vector store.'},
+        {cls:'pass', pill:'ROUTED', desc:'Inference triggered without exposing the removed data.'},
+        {cls:'warn', pill:'INSPECTED', desc:'Output inspected before being delivered by the portal.'}
+      ],
+      label: 'ILLUSTRATIVE EXAMPLE · SCENARIO 3',
+      title: 'Pre-vector sanitization — Personal data handled before it becomes searchable',
+      body: 'The ingestion pipeline removes personal data before vectorization. Documents that fail validation go to quarantine, and the output goes through additional inspection at the portal.'
+    },
+    halt: {
+      nodes: [
+        {cls:'pass', pill:'OK', desc:'Valid OIDC session.'},
+        {cls:'pass', pill:'CLEAN', desc:'Index queried normally.'},
+        {cls:'pass', pill:'ALLOWED', desc:'Collection permission validated.'},
+        {cls:'pass', pill:'GENERATED', desc:'Response generated by the configured model.'},
+        {cls:'block', pill:'503 REFUSED', desc:'egress-stamp missing; the portal refuses delivery.'}
+      ],
+      label: 'ILLUSTRATIVE EXAMPLE · SCENARIO 4',
+      title: '503 Service Unavailable — Without an output stamp, the portal refuses delivery',
+      body: 'When the inspection service fails or the response arrives without the <code>egress-stamp</code>, the portal refuses delivery with <code>503</code> instead of releasing the text unverified.'
+    }
+  };
+
+  var lang = 'pt', activeKey = 'ok';
   var tabs = document.querySelectorAll('.flow-tab');
   var nodeEls = document.querySelectorAll('#pipeline .node');
+  function renderScenario(){
+    var sc = (lang === 'en' ? scenariosEn : scenarios)[activeKey];
+    if (!sc) return;
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-scenario') === activeKey;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    nodeEls.forEach(function(el, i){
+      var nd = sc.nodes[i];
+      el.className = 'node ' + nd.cls;
+      el.querySelector('[data-pill]').textContent = nd.pill;
+      el.querySelector('[data-desc]').textContent = nd.desc;
+    });
+    document.getElementById('fd-label').textContent = sc.label;
+    document.getElementById('fd-title').textContent = sc.title;
+    document.getElementById('fd-body').innerHTML = sc.body;
+  }
   tabs.forEach(function(tab){
     tab.addEventListener('click', function(){
-      var key = tab.getAttribute('data-scenario');
-      var sc = scenarios[key];
-      if (!sc) return;
-      tabs.forEach(function(t){
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-
-      nodeEls.forEach(function(el, i){
-        var nd = sc.nodes[i];
-        el.className = 'node ' + nd.cls;
-        el.querySelector('[data-pill]').textContent = nd.pill;
-        el.querySelector('[data-desc]').textContent = nd.desc;
-      });
-      document.getElementById('fd-label').textContent = sc.label;
-      document.getElementById('fd-title').textContent = sc.title;
-      document.getElementById('fd-body').innerHTML = sc.body;
+      activeKey = tab.getAttribute('data-scenario');
+      renderScenario();
     });
   });
+
+  /* i18n: PT is the markup default (captured from the DOM); EN comes from this table */
+  var EN = {
+  "nav.tag": "Ping Hai · private AI systems",
+  "nav.arch": "Architecture",
+  "nav.dec": "Decisions",
+  "nav.read": "Technical reading",
+  "nav.contact": "Contact",
+  "hero.h1": "Deterministic boundary<br>around <em>probabilistic</em> models.",
+  "hero.p1": "Pinha is a private AI platform for querying internal documents. The engineering premise is simple: privacy cannot be guaranteed by a prompt instruction — it has to live in the architecture around the model.",
+  "hero.p2": "Personal data is removed before indexing, document access is checked by role before generation (<code>403</code>) and, when the output stamp is missing, the portal refuses delivery (<code>503</code>).",
+  "hero.cta1": "Explore the flow →",
+  "hero.cta2": "Read the technical article",
+  "pine.title": "PERIMETER · PINHA",
+  "pine.k1": "No role on the collection",
+  "pine.k2": "No stamp at the portal",
+  "pine.k3": "Audit trail",
+  "pine.k4": "Test suite at acceptance (09/2026)",
+  "pine.v4": "722 tests",
+  "arch.label": "Boundary architecture",
+  "arch.h2": "Five control points along the request path.",
+  "arch.lead": "Instead of relying only on the model's instructions, each stage validates an objective rule before passing the data on.",
+  "flow.eyebrow": "Interactive diagram · Illustrative example",
+  "flow.note": "Select a scenario to inspect how each stage reacts (illustrative flow, no real data).",
+  "tab.ok": "Authorized",
+  "tab.rbac": "No role",
+  "tab.pii": "PII in input",
+  "tab.halt": "Filter failure",
+  "tab.pii.code": "Sanitized",
+  "n1.step": "01 · IDENTITY",
+  "n1.name": "SSO &amp; Roles",
+  "n2.step": "02 · INGESTION",
+  "n2.name": "Pre-vector cleaning",
+  "n3.step": "03 · RETRIEVAL",
+  "n3.name": "Role-based RAG",
+  "n4.step": "04 · INFERENCE",
+  "n4.name": "Model router",
+  "n5.step": "05 · PORTAL",
+  "n5.name": "Output &amp; Audit",
+  "dec.label": "Engineering decisions",
+  "dec.h2": "What was designed not to depend on goodwill.",
+  "dec.lead": "Four core choices that guided the platform's construction.",
+  "c1.tag": "Ingestion",
+  "c1.h": "Sanitization before the vector index",
+  "c1.p": "Personal data is detected and removed before the document becomes a search vector. Files that fail this stage are isolated in quarantine instead of entering the index.",
+  "c2.h": "Authorization at query time, not in the prompt",
+  "c2.p": "Role permission is checked in the retrieval layer (<em>owner-scoped</em> RAG). Without the role for that collection, the request gets <code>403</code> and the passage never reaches the model's window.",
+  "c3.h": "Fail-closed at the portal output",
+  "c3.p": "At the portal output, the response must carry the inspection stamp (<code>egress-stamp</code>). If the filter fails or the stamp is missing, the portal refuses delivery with <code>503</code>.",
+  "c4.tag": "Audit",
+  "c4.h": "Traceability without exposing the chat",
+  "c4.p": "The audit trail records operation metadata in an <em>append-only</em> format with a verifiable hash chain, without handing conversation text to the administrator.",
+  "stack.label": "Main stack",
+  "stack.go": "Go (router)",
+  "read.label": "Technical reading",
+  "read.h2": "Open architecture documentation.",
+  "read.lead": "The decisions on isolation, sanitization, routing and automated validation are described in the texts below.",
+  "r1.tag": "Article",
+  "r1.h": "Privacy is not policy, it's architecture",
+  "r1.p": "Operating system decisions, pre-vector sanitization, Go routing and boundary verification.",
+  "r1.link": "Read full article →",
+  "r2.tag": "Architecture",
+  "r2.h": "Pinha technical sheet (Ping Hai)",
+  "r2.p": "Component topology, separation between context plane, routing and model execution.",
+  "r2.link": "View technical sheet →",
+  "ct.label": "Contact",
+  "ct.h2": "Want to talk about the architecture or a project?",
+  "ct.lead": "If you're evaluating my work in AI engineering or want to exchange ideas about private LLM systems, just reach out.",
+  "ct.copy": "Copy e-mail",
+  "ct.port": "Portfolio",
+  "ct.copied": "E-mail copied.",
+  "foot.by": "<strong>Pinha</strong> · by <strong>Ping Hai</strong>",
+  "foot.top": "↑ Top",
+  "theme.aria": "Toggle light/dark theme",
+  "theme.title": "Toggle theme",
+  "pres.aria": "Presentation mode",
+  "pres.title": "Presentation mode (P key)",
+  "pine.aria": "Main invariants of the Pinha architecture",
+  "svg.aria": "Geometric illustration of the Pinha layers",
+  "tabs.aria": "Flow scenarios",
+  "hud.aria": "Presentation controls",
+  "hud.prev": "Previous slide",
+  "hud.next": "Next slide",
+  "hud.full": "Fullscreen",
+  "hud.fullt": "Fullscreen (F)",
+  "hud.exit": "Exit presentation",
+  "hud.exitt": "Exit (Esc)",
+  "hud.exit.txt": "Exit"
+};
+  var ptTitle = document.title;
+  var descMeta = document.querySelector('meta[name="description"]');
+  var ptDesc = descMeta ? descMeta.getAttribute('content') : '';
+  var EN_TITLE = 'Pinha — Private AI platform with a deterministic boundary';
+  var EN_DESC = 'Private AI platform built with a deterministic boundary around probabilistic models: authorization at retrieval (403), pre-vector cleaning, fail-closed portal (503) and hash-chained auditing.';
+  var i18nEls = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  i18nEls.forEach(function(el){ el._pt = el.innerHTML; });
+  var attrEls = Array.prototype.slice.call(document.querySelectorAll('[data-i18n-attr]'));
+  attrEls.forEach(function(el){
+    el._specs = el.getAttribute('data-i18n-attr').split(';').map(function(p){
+      var kv = p.split(':'); return {attr: kv[0], key: kv[1], pt: el.getAttribute(kv[0])};
+    });
+  });
+  var langBtn = document.getElementById('lang-btn');
+  function setLang(l){
+    lang = (l === 'en') ? 'en' : 'pt';
+    var en = lang === 'en';
+    i18nEls.forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      el.innerHTML = (en && EN[k] !== undefined) ? EN[k] : el._pt;
+    });
+    attrEls.forEach(function(el){
+      el._specs.forEach(function(sp){
+        el.setAttribute(sp.attr, (en && EN[sp.key] !== undefined) ? EN[sp.key] : sp.pt);
+      });
+    });
+    document.documentElement.setAttribute('lang', en ? 'en' : 'pt-BR');
+    document.title = en ? EN_TITLE : ptTitle;
+    if (descMeta) descMeta.setAttribute('content', en ? EN_DESC : ptDesc);
+    langBtn.textContent = en ? 'PT' : 'EN';
+    langBtn.setAttribute('aria-label', en ? 'Mudar idioma para português' : 'Switch language to English');
+    langBtn.setAttribute('title', en ? 'Português' : 'English');
+    renderScenario();
+    try { localStorage.setItem('pinha-lang', lang); } catch (e) {}
+  }
+  langBtn.addEventListener('click', function(){ setLang(lang === 'en' ? 'pt' : 'en'); });
+  var initial = null;
+  try { initial = new URLSearchParams(location.search).get('lang') || localStorage.getItem('pinha-lang'); } catch (e) {}
+  if (!initial) initial = /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
+  if (initial === 'en') setLang('en');
 })();
 </script>
 </body>
