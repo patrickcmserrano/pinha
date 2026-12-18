@@ -51,7 +51,7 @@ python3 -m http.server 8899
 O site é servido pela branch `main`, na raiz do repositório, com Pages já ativado
 (`source: main /`, HTTPS forçado).
 
-URL: **https://patrickcmserrano.github.io/pinha/**
+URL: **https://pinha.pinghai.ia.br/**
 
 ## Licença
 
